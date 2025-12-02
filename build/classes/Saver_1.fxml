@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.jfoenix.controls.JFXButton?>
+<?import com.jfoenix.controls.JFXTextArea?>
+<?import com.jfoenix.controls.JFXTextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane id="AnchorPane" prefHeight="692.0" prefWidth="1031.0" stylesheets="@primer-light.css" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="SaverController_1">
+   <children>
+      <JFXButton fx:id="save" buttonType="RAISED" layoutX="449.0" layoutY="630.0" onAction="#saveaction" prefHeight="31.0" prefWidth="144.0" style="-fx-background-radius: 3em;" text="Save ...">
+         <font>
+            <Font name="System Bold" size="15.0" />
+         </font>
+      </JFXButton>
+      <JFXTextArea fx:id="code" labelFloat="true" layoutX="8.0" layoutY="21.0" onMouseClicked="#areaclick" prefHeight="512.0" prefWidth="1013.0" promptText="Paste your code here">
+         <font>
+            <Font name="System Bold" size="15.0" />
+         </font>
+      </JFXTextArea>
+      <JFXTextField fx:id="washname" alignment="CENTER" labelFloat="true" layoutX="326.0" layoutY="561.0" prefHeight="37.0" prefWidth="389.0" promptText="File Name" style="-fx-background-radius: 3em;">
+         <font>
+            <Font name="System Bold" size="15.0" />
+         </font>
+      </JFXTextField>
+   </children>
+</AnchorPane>

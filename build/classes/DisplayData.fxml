@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.jfoenix.controls.JFXButton?>
+<?import com.jfoenix.controls.JFXTextField?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Pane?>
+
+<AnchorPane id="AnchorPane" prefHeight="864.0" prefWidth="1295.0" stylesheets="@cupertino-light.css" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="DisplayDataController">
+   <children>
+      <BorderPane prefHeight="914.0" prefWidth="1313.0">
+         <top>
+            <MenuBar BorderPane.alignment="CENTER">
+              <menus>
+                <Menu fx:id="getalldata" mnemonicParsing="false" onAction="#getalldataaction" text="File">
+                  <items>
+                    <MenuItem mnemonicParsing="false" text="Get All Data" />
+                        <Menu mnemonicParsing="false" text="Export To ...">
+                          <items>
+                            <MenuItem fx:id="pdf" mnemonicParsing="false" onAction="#pdfaction" text="All To PDF" />
+                              <MenuItem fx:id="excel" mnemonicParsing="false" onAction="#excelaction" text="Selected To Excel" />
+                          </items>
+                        </Menu>
+                  </items>
+                </Menu>
+              </menus>
+            </MenuBar>
+         </top>
+         <center>
+            <Pane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+               <children>
+                  <TableView fx:id="table" layoutX="14.0" layoutY="14.0" onMouseClicked="#tableaction" prefHeight="801.0" prefWidth="1285.0" tableMenuButtonVisible="true" />
+                  <JFXTextField fx:id="filter" alignment="CENTER" labelFloat="true" layoutX="52.0" layoutY="832.0" prefHeight="32.0" prefWidth="287.0" promptText="Cell Data" />
+                  <JFXButton fx:id="update" buttonType="RAISED" layoutX="380.0" layoutY="832.0" onAction="#updateaction" style="-fx-background-color: lightgreen;" text="Update" />
+                  <JFXButton fx:id="delete" buttonType="RAISED" layoutX="497.0" layoutY="832.0" onAction="#deleteaction" style="-fx-background-color: tomato;" text="Delete" />
+                  <JFXTextField fx:id="columnnymber" alignment="CENTER" editable="false" labelFloat="true" layoutX="1226.0" layoutY="832.0" prefHeight="32.0" prefWidth="61.0" promptText="Row No" />
+                  <JFXTextField fx:id="columnname" alignment="CENTER" editable="false" labelFloat="true" layoutX="1021.0" layoutY="832.0" prefHeight="32.0" prefWidth="186.0" promptText="Column Name" />
+               </children>
+            </Pane>
+         </center>
+      </BorderPane>
+   </children>
+</AnchorPane>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.jfoenix.controls.JFXButton?>
+<?import com.jfoenix.controls.JFXTextArea?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane id="AnchorPane" prefHeight="773.0" prefWidth="1028.0" stylesheets="@primer-light.css" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="FixMultipleController">
+   <children>
+      <Pane layoutX="11.0" layoutY="12.0" prefHeight="581.0" prefWidth="1005.0">
+         <children>
+            <JFXTextArea fx:id="list" editable="false" layoutX="14.0" layoutY="14.0" onDragDropped="#dragdropaction" onDragOver="#dragoveraction" prefHeight="554.0" prefWidth="978.0" style="-fx-font-weight: bold;" />
+            <Text fx:id="text" fontSmoothingType="LCD" layoutX="438.0" layoutY="298.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-weight: bold; -fx-font-size: 18;" text="Drop Files Here" />
+            <JFXTextArea fx:id="rora" editable="false" layoutX="269.0" layoutY="338.0" prefHeight="26.0" prefWidth="52.0" visible="false" />
+         </children>
+      </Pane>
+      <HBox alignment="CENTER" layoutX="9.0" layoutY="593.0" prefHeight="170.0" prefWidth="1005.0" spacing="15.0">
+         <children>
+            <JFXButton fx:id="fix" buttonType="RAISED" onAction="#fixaction" style="-fx-font-weight: bold; -fx-background-color: green; -fx-background-color: #063970; -fx-text-fill: white; -fx-background-radius: 3EM;" text="Fix All" />
+         </children>
+      </HBox>
+   </children>
+</AnchorPane>

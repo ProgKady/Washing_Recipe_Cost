@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.jfoenix.controls.JFXButton?>
+<?import com.jfoenix.controls.JFXTextField?>
+<?import javafx.scene.layout.AnchorPane?>
+
+
+<AnchorPane id="AnchorPane" prefHeight="686.0" prefWidth="478.0" stylesheets="@cupertino-light.css" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/8.0.171" fx:controller="SaveToDBController">
+   <children>
+      <JFXTextField fx:id="date" alignment="CENTER" labelFloat="true" layoutX="128.0" layoutY="28.0" prefHeight="32.0" prefWidth="222.0" promptText="Date" />
+      <JFXTextField fx:id="washname" alignment="CENTER" labelFloat="true" layoutX="128.0" layoutY="83.0" prefHeight="32.0" prefWidth="222.0" promptText="Wash Name" />
+      <JFXTextField fx:id="washingtype" alignment="CENTER" labelFloat="true" layoutX="128.0" layoutY="145.0" prefHeight="32.0" prefWidth="222.0" promptText="Washing Type" />
+      <JFXTextField fx:id="minutes" alignment="CENTER" labelFloat="true" layoutX="128.0" layoutY="203.0" prefHeight="32.0" prefWidth="222.0" promptText="Minutes" />
+      <JFXTextField fx:id="hours" alignment="CENTER" labelFloat="true" layoutX="128.0" layoutY="258.0" prefHeight="32.0" prefWidth="222.0" promptText="Hours" />
+      <JFXTextField fx:id="waterinm3" alignment="CENTER" labelFloat="true" layoutX="128.0" layoutY="321.0" prefHeight="32.0" prefWidth="222.0" promptText="Water In M3" />
+      <JFXTextField fx:id="waterprice" alignment="CENTER" labelFloat="true" layoutX="128.0" layoutY="380.0" prefHeight="32.0" prefWidth="222.0" promptText="Water Price" />
+      <JFXTextField fx:id="chemicalstotalprice" alignment="CENTER" labelFloat="true" layoutX="128.0" layoutY="438.0" prefHeight="32.0" prefWidth="222.0" promptText="Chemicals Total Price" />
+      <JFXTextField fx:id="pceno" alignment="CENTER" labelFloat="true" layoutX="128.0" layoutY="498.0" prefHeight="32.0" prefWidth="222.0" promptText="PCS No." />
+      <JFXTextField fx:id="onegarmentprice" alignment="CENTER" labelFloat="true" layoutX="128.0" layoutY="552.0" prefHeight="32.0" prefWidth="222.0" promptText="One Garment Price" />
+      <JFXButton fx:id="save" buttonType="RAISED" layoutX="213.0" layoutY="628.0" onAction="#saveaction" style="-fx-background-color: orange;" text="Save" />
+   </children>
+</AnchorPane>

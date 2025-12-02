@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<jnlp spec="1.0" xmlns:jfx="http://javafx.com" href="RecipeCost.jnlp">
+  <information>
+    <title>RecipeCost</title>
+    <vendor>ahmed.elkady</vendor>
+    <description>null</description>
+    <offline-allowed/>
+  </information>
+  <resources>
+    <j2se version="1.6+" href="http://java.sun.com/products/autodl/j2se"/>
+    <jar href="RecipeCost.jar" size="300090" download="eager" />
+    <jar href="lib\SparseBitSet-1.2.jar" size="24510" download="eager" />
+    <jar href="lib\annotations-23.0.0.jar" size="29371" download="eager" />
+    <jar href="lib\ant-1.10.12.jar" size="2254148" download="eager" />
+    <jar href="lib\ant-launcher-1.10.12.jar" size="18705" download="eager" />
+    <jar href="lib\atlantafx-base-2.0.1.jar" size="710246" download="eager" />
+    <jar href="lib\atlantafx-sampler-2.0.1.jar" size="25334140" download="eager" />
+    <jar href="lib\automaton-1.11-8.jar" size="176285" download="eager" />
+    <jar href="lib\bouncy-castle-connector-8.0.1.jar" size="11001" download="eager" />
+    <jar href="lib\commons-8.0.1.jar" size="172516" download="eager" />
+    <jar href="lib\commons-codec-1.15.jar" size="353793" download="eager" />
+    <jar href="lib\commons-collections4-4.4.jar" size="751914" download="eager" />
+    <jar href="lib\commons-compress-1.21.jar" size="1018316" download="eager" />
+    <jar href="lib\commons-io-2.11.0.jar" size="327135" download="eager" />
+    <jar href="lib\commons-io-20030203.000550.jar" size="61129" download="eager" />
+    <jar href="lib\commons-math3-3.6.1.jar" size="2213560" download="eager" />
+    <jar href="lib\controlsfx-8.40.11.jar" size="985420" download="eager" />
+    <jar href="lib\core-renderer.jar" size="1079323" download="eager" />
+    <jar href="lib\cssfx-11.5.1.jar" size="48581" download="eager" />
+    <jar href="lib\curvesapi-1.07.jar" size="111978" download="eager" />
+    <jar href="lib\datafaker-1.3.0.jar" size="2251042" download="eager" />
+    <jar href="lib\dist.jar" size="9920989" download="eager" />
+    <jar href="lib\flowless-0.6.jar" size="64324" download="eager" />
+    <jar href="lib\forms-8.0.1.jar" size="250938" download="eager" />
+    <jar href="lib\generex-1.0.2.jar" size="14395" download="eager" />
+    <jar href="lib\hamcrest-core-1.1.jar" size="76643" download="eager" />
+    <jar href="lib\html2pdf-5.0.1.jar" size="3115778" download="eager" />
+    <jar href="lib\iText-2.0.8.jar" size="1213150" download="eager" />
+    <jar href="lib\ikonli-core-12.3.1.jar" size="14473" download="eager" />
+    <jar href="lib\ikonli-feather-pack-12.3.1.jar" size="55262" download="eager" />
+    <jar href="lib\ikonli-javafx-12.3.1.jar" size="37509" download="eager" />
+    <jar href="lib\ikonli-material2-pack-12.3.1.jar" size="756997" download="eager" />
+    <jar href="lib\io-8.0.1.jar" size="811331" download="eager" />
+    <jar href="lib\ironpdf-2023.7.2.jar" size="1887450" download="eager" />
+    <jar href="lib\itext-2.1.7.jar" size="1130070" download="eager" />
+    <jar href="lib\itext-carriage-0.8.0.jar" size="18470" download="eager" />
+    <jar href="lib\itext-pdfa-5.5.2.jar" size="61016" download="eager" />
+    <jar href="lib\itextpdf-5.5.2.jar" size="2139257" download="eager" />
+    <jar href="lib\jasperreports-6.17.0.jar" size="5652010" download="eager" />
+    <jar href="lib\jasperreports-shw-air-terminal-vertical-1.0.27.jar" size="21052" download="eager" />
+    <jar href="lib\jfoenix.jar" size="2386350" download="eager" />
+    <jar href="lib\json-simple-1.1.1.jar" size="23931" download="eager" />
+    <jar href="lib\jsoup-1.11.2.jar" size="392351" download="eager" />
+    <jar href="lib\jtidy-r938.jar" size="188121" download="eager" />
+    <jar href="lib\junit-4.10.jar" size="253160" download="eager" />
+    <jar href="lib\kernel-8.0.1.jar" size="1247562" download="eager" />
+    <jar href="lib\layout-8.0.1.jar" size="578309" download="eager" />
+    <jar href="lib\log4j-api-2.18.0.jar" size="315115" download="eager" />
+    <jar href="lib\mysql-connector-java-5.1.3.jar" size="646552" download="eager" />
+    <jar href="lib\poi-5.2.3.jar" size="2964641" download="eager" />
+    <jar href="lib\poi-excelant-5.2.3.jar" size="28800" download="eager" />
+    <jar href="lib\poi-ooxml-5.2.3.jar" size="2010497" download="eager" />
+    <jar href="lib\poi-ooxml-lite-5.2.3.jar" size="5898622" download="eager" />
+    <jar href="lib\reactfx-2.0-M5.jar" size="428541" download="eager" />
+    <jar href="lib\richtextfx-0.9.1.jar" size="259335" download="eager" />
+    <jar href="lib\slf4j-api-1.7.36.jar" size="41125" download="eager" />
+    <jar href="lib\spire.xls.free-5.1.0.jar" size="38453871" download="eager" />
+    <jar href="lib\sqlitejdbc-v056.jar" size="2684154" download="eager" />
+    <jar href="lib\styled-xml-parser-8.0.1.jar" size="619361" download="eager" />
+    <jar href="lib\svg-8.0.1.jar" size="166098" download="eager" />
+    <jar href="lib\undofx-2.1.0.jar" size="27926" download="eager" />
+    <jar href="lib\wellbehavedfx-0.3.3.jar" size="60297" download="eager" />
+    <jar href="lib\xmlbeans-5.1.1.jar" size="2196526" download="eager" />
+  </resources>
+  <jfx:javafx-desc  width="800" height="600" main-class="Main"  name="RecipeCost" />
+  <update check="always"/>
+</jnlp>
