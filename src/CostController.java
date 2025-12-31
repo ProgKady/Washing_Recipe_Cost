@@ -1,10 +1,13 @@
 
 
+import com.itextpdf.text.BaseColor;
+import com.itextpdf.text.Font;
 import com.itextpdf.text.FontFactory;
 import com.itextpdf.text.Image;
 import com.itextpdf.text.PageSize;
 import com.itextpdf.text.Paragraph;
 import com.itextpdf.text.Phrase;
+import com.itextpdf.text.Rectangle;
 import com.itextpdf.text.pdf.PdfPCell;
 import com.itextpdf.text.pdf.PdfPTable;
 import com.itextpdf.text.pdf.PdfWriter;
@@ -2205,304 +2208,376 @@ totallist.getItems().clear();
     
     
     
-    
-    
-    @FXML
-    void waterreportaction(ActionEvent event) throws IOException {
-        ////////////////////////////Start Report//////////////////////////////
-        
-    Date currentDate = GregorianCalendar.getInstance().getTime();
-    DateFormat df = DateFormat.getDateInstance();
-    String dateString = df.format(currentDate);
-    Date d = new Date();
-    SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
-    String timeString = sdf.format(d);
-    String value0 = timeString;
-    String value00 = value0.replace("/", "_");
-    String repname = "Water_Report_Of_" + value00;
-    String reppath = System.getProperty("user.home") + "\\Desktop";
-    FileChooser dialog = new FileChooser();
-    dialog.setInitialDirectory(new File(reppath));
-    dialog.setInitialFileName(repname);
-    dialog.getExtensionFilters().add(new FileChooser.ExtensionFilter("PDF Files", new String[] { "*.pdf" }));
-    File dialogResult = dialog.showSaveDialog(null);
-    String filePath = dialogResult.getAbsolutePath().toString();
-    try {
-      DateFormat dff = new SimpleDateFormat("dd/MM/yyyy");
-      Date dd = new Date();
-      String todate = dff.format(dd);
-      Calendar cal = Calendar.getInstance();
-      cal.add(5, -2);
-      Date d1 = cal.getTime();
-      String fromdate = dff.format(d1);
-      com.itextpdf.text.Document myDocument = new com.itextpdf.text.Document();
-      PdfWriter myWriter = PdfWriter.getInstance(myDocument, new FileOutputStream(filePath));
-      PdfPTable table = new PdfPTable(3);
-      table.size();
-      //table.setHorizontalAlignment(1);
-      myDocument.open();
-      float[] columnWidths = { 15.0F, 15.0F,15.0F };
-      table.setWidths(columnWidths);
-      table.setWidthPercentage(100.0F);
-      Image image = Image.getInstance(Files_Dirs.index_dir_X + "\\tandc.png");
-      myDocument.add((com.itextpdf.text.Element)image);
-      //Input Notes.
-//      JFXTextField grr = new JFXTextField();
-//      grr.setStyle("-fx-font-size:15;-fx-font-weight:bold;");
-//      grr.setLabelFloat(true);
-//      grr.setPromptText("Click To Add Recipe Name .... ");
-//      grr.setMinSize(500.0D, 250.0D);
-//      Alert aloo = new Alert(Alert.AlertType.INFORMATION);
-//      aloo.setTitle("Add Recipe Name!");
-//      aloo.setGraphic((Node)grr);
-//      aloo.setResizable(false);
-//      DialogPane dialogPane = aloo.getDialogPane();
-//      dialogPane.getStylesheets().add(
-//      getClass().getResource("cupertino-light.css").toExternalForm());
-//      aloo.showAndWait();
-//      
-      /////////////////////////////////////////////////////////
-      
-      
-      /////////////////////////////////////////////////////////
-      
-      myDocument.add((com.itextpdf.text.Element)new Paragraph("--------------------"));
-      myDocument.add((com.itextpdf.text.Element)new Paragraph("Water Report For "+roroname+" Recipe. ", FontFactory.getFont("Times-Bold", 12.0F, 1)));
-      myDocument.add((com.itextpdf.text.Element)new Paragraph("-------------------------------------------------------------------------------------------"));
-      table.addCell(new PdfPCell((Phrase)new Paragraph("Number Of Stage", FontFactory.getFont("Times-Roman", 8.0F, 1))));
-      table.addCell(new PdfPCell((Phrase)new Paragraph("Stage", FontFactory.getFont("Times-Roman", 8.0F, 1))));
-      table.addCell(new PdfPCell((Phrase)new Paragraph("Quantity Of Water In Every Stage", FontFactory.getFont("Times-Roman", 8.0F, 1))));
-      int no=0;
-      int stageno=1;
-      while (no<list.getItems().size()) {
-        table.addCell(new PdfPCell((Phrase)new Paragraph(Integer.toString(stageno++), FontFactory.getFont("Times-Roman", 8.0F, 0))));
-        table.addCell(new PdfPCell((Phrase)new Paragraph(stageslist.getItems().get(no).toString(), FontFactory.getFont("Times-Roman", 8.0F, 0))));
-        table.addCell(new PdfPCell((Phrase)new Paragraph(list.getItems().get(no).toString()+"           Lt.", FontFactory.getFont("Times-Roman", 8.0F, 0))));
-        
-        no++;
-      } 
-      myDocument.add((com.itextpdf.text.Element)table);
-      myDocument.add((com.itextpdf.text.Element)new Paragraph("-------------------------------"));
-      myDocument.add((com.itextpdf.text.Element)new Paragraph("Total Of Water In Lts:    "+sumofliters.getText()+"          Lt.", FontFactory.getFont("Times-Bold", 10.0F, 1)));
-      myDocument.add((com.itextpdf.text.Element)new Paragraph("Total Of Water In M3:    "+sumofliters1.getText()+"          M3.", FontFactory.getFont("Times-Bold", 10.0F, 1)));
-      myDocument.add((com.itextpdf.text.Element)new Paragraph("Price Of 1 M3:    "+waterprice.getText()+"          EGP.", FontFactory.getFont("Times-Bold", 10.0F, 1)));
-      myDocument.add((com.itextpdf.text.Element)new Paragraph("Total Water Price:    "+priceofwater.getText()+"       EGP.", FontFactory.getFont("Times-Bold", 10.0F, 1)));
-      myDocument.add((com.itextpdf.text.Element)new Paragraph("--------------------------------------------------------------------------------------------"));
-      JFXTextArea gr = new JFXTextArea();
-      gr.setStyle("-fx-font-size:15;-fx-font-weight:bold;");
-      gr.setLabelFloat(true);
-      gr.setPromptText("Click To Add Some Notes .... ");
-      gr.setMinSize(500.0D, 250.0D);
-      Alert alo = new Alert(Alert.AlertType.INFORMATION);
-      alo.setTitle("Add Notes?");
-      alo.setGraphic((Node)gr);
-      alo.setResizable(false);
-      DialogPane dialogPanet = alo.getDialogPane();
-      dialogPanet.getStylesheets().add(
-      getClass().getResource("cupertino-light.css").toExternalForm());
-      alo.showAndWait();
-      myDocument.add((com.itextpdf.text.Element)new Paragraph(gr.getText(), FontFactory.getFont("Courier-Bold", 12.0F, 1)));
-      myDocument.setPageSize(PageSize.A4.rotate());
-      myDocument.close();
-      Alert alooo = new Alert(Alert.AlertType.CONFIRMATION);
-      alooo.setTitle("Info");
-      alooo.setHeaderText("Info!");
-      alooo.setContentText("Report was generated successfully");
-      alooo.setResizable(true);
-      DialogPane dialogPaneu = alooo.getDialogPane();
-      dialogPaneu.getStylesheets().add(
-      getClass().getResource("cupertino-light.css").toExternalForm());
-      alooo.showAndWait();
-    } catch (Exception e) {
-    //  JOptionPane.showMessageDialog(null, e);
-    } finally {
-      try {
-       
-      } catch (Exception e) {
-     //   JOptionPane.showMessageDialog(null, e);
-      } 
-    } 
-    Desktop de = Desktop.getDesktop();
-    de.open(new File(reppath + "\\" + repname + ".pdf"));
-    ////
-        
-        ////////////////////////////End Report////////////////////////////////
+ @FXML
+void waterreportaction(ActionEvent event) throws IOException {
+    //////////////////////////// Start Report //////////////////////////////
 
-    }
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    @FXML
-    void timereportaction(ActionEvent event) throws IOException {
-        
-         ////////////////////////////Start Report//////////////////////////////
-        
-    Date currentDate = GregorianCalendar.getInstance().getTime();
-    DateFormat df = DateFormat.getDateInstance();
-    String dateString = df.format(currentDate);
-    Date d = new Date();
+    Date currentDate = new Date();
     SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
-    String timeString = sdf.format(d);
-    String value0 = timeString;
-    String value00 = value0.replace("/", "_");
-    String repname = "Time_Report_Of_" + value00;
+    String dateString = sdf.format(currentDate);
+    String fileDate = dateString.replace("/", "_");
+    String repname = "Water_Report_Of_" + roroname + "_" + fileDate;
     String reppath = System.getProperty("user.home") + "\\Desktop";
+
     FileChooser dialog = new FileChooser();
     dialog.setInitialDirectory(new File(reppath));
     dialog.setInitialFileName(repname);
-    dialog.getExtensionFilters().add(new FileChooser.ExtensionFilter("PDF Files", new String[] { "*.pdf" }));
+    dialog.getExtensionFilters().add(new FileChooser.ExtensionFilter("PDF Files", "*.pdf"));
     File dialogResult = dialog.showSaveDialog(null);
-    String filePath = dialogResult.getAbsolutePath().toString();
+    if (dialogResult == null) return;
+
+    String filePath = dialogResult.getAbsolutePath();
+
     try {
-      DateFormat dff = new SimpleDateFormat("dd/MM/yyyy");
-      Date dd = new Date();
-      String todate = dff.format(dd);
-      Calendar cal = Calendar.getInstance();
-      cal.add(5, -2);
-      Date d1 = cal.getTime();
-      String fromdate = dff.format(d1);
-      com.itextpdf.text.Document myDocument = new com.itextpdf.text.Document();
-      PdfWriter myWriter = PdfWriter.getInstance(myDocument, new FileOutputStream(filePath));
-      PdfPTable table = new PdfPTable(2);
-      table.size();
-      PdfPTable table1 = new PdfPTable(8);
-      table1.size();
-      //table.setHorizontalAlignment(1);
-      myDocument.open();
-      float[] columnWidths = { 22.0F, 22.0F };
-      table.setWidths(columnWidths);
-      table.setWidthPercentage(100.0F);
-      float[] columnWidthss = { 11.0F, 11.0F,11.0F,11.0F,11.0F,11.0F,11.0F,11.0F };
-      table1.setWidths(columnWidthss);
-      table1.setWidthPercentage(100.0F);
-      Image image = Image.getInstance(Files_Dirs.index_dir_X + "\\tandc.png");
-      myDocument.add((com.itextpdf.text.Element)image);
-      //Input Notes.
-      JFXTextField grr = new JFXTextField();
-      grr.setStyle("-fx-font-size:15;-fx-font-weight:bold;");
-      grr.setLabelFloat(true);
-      grr.setPromptText("Click To Add Recipe Name .... ");
-      grr.setMinSize(500.0D, 250.0D);
-      Alert aloo = new Alert(Alert.AlertType.INFORMATION);
-      aloo.setTitle("Add Recipe Name!");
-      aloo.setGraphic((Node)grr);
-      aloo.setResizable(false);
-      DialogPane dialogPane = aloo.getDialogPane();
-      dialogPane.getStylesheets().add(
-      getClass().getResource("cupertino-light.css").toExternalForm());
-      aloo.showAndWait();
-      
-      myDocument.add((com.itextpdf.text.Element)new Paragraph("--------------------"));
-      myDocument.add((com.itextpdf.text.Element)new Paragraph("Time Report For "+grr.getText()+" Recipe. ", FontFactory.getFont("Times-Bold", 12.0F, 1)));
-      myDocument.add((com.itextpdf.text.Element)new Paragraph("-------------------------------------------------------------------------------------------"));
-      table.addCell(new PdfPCell((Phrase)new Paragraph("Number Of Stage", FontFactory.getFont("Times-Roman", 8.0F, 1))));
-      table.addCell(new PdfPCell((Phrase)new Paragraph("Time In Every Stage", FontFactory.getFont("Times-Roman", 8.0F, 1))));
-      int no=0;
-      int stageno=1;
-      while (no<timelist.getItems().size()) {
-        table.addCell(new PdfPCell((Phrase)new Paragraph(Integer.toString(stageno++), FontFactory.getFont("Times-Roman", 8.0F, 0))));
-        table.addCell(new PdfPCell((Phrase)new Paragraph(timelist.getItems().get(no).toString()+"          Minutes.", FontFactory.getFont("Times-Roman", 8.0F, 0))));
-        no++;
-      } 
-      myDocument.add((com.itextpdf.text.Element)table);
-      myDocument.add((com.itextpdf.text.Element)new Paragraph("---------------------------------------------------------------------------"));
-      
-      
-      
-      //////////////////////////////////////////
-      
-      table1.addCell(new PdfPCell((Phrase)new Paragraph("Stone Path", FontFactory.getFont("Times-Roman", 8.0F, 1))));
-      table1.addCell(new PdfPCell((Phrase)new Paragraph("Recipe Time", FontFactory.getFont("Times-Roman", 8.0F, 1))));
-      table1.addCell(new PdfPCell((Phrase)new Paragraph("Load/Remove Stone", FontFactory.getFont("Times-Roman", 8.0F, 1))));
-      table1.addCell(new PdfPCell((Phrase)new Paragraph("Load/Remove Product", FontFactory.getFont("Times-Roman", 8.0F, 1))));
-      table1.addCell(new PdfPCell((Phrase)new Paragraph("Temp Time", FontFactory.getFont("Times-Roman", 8.0F, 1))));
-      table1.addCell(new PdfPCell((Phrase)new Paragraph("Extraction", FontFactory.getFont("Times-Roman", 8.0F, 1))));
-      table1.addCell(new PdfPCell((Phrase)new Paragraph("Chemical Dosage", FontFactory.getFont("Times-Roman", 8.0F, 1))));
-      table1.addCell(new PdfPCell((Phrase)new Paragraph("Fill/Empty Tank", FontFactory.getFont("Times-Roman", 8.0F, 1))));
-      
-      table1.addCell(new PdfPCell((Phrase)new Paragraph(stonepath.getText(), FontFactory.getFont("Times-Roman", 8.0F, 1))));
-      table1.addCell(new PdfPCell((Phrase)new Paragraph(recipetime.getText(), FontFactory.getFont("Times-Roman", 8.0F, 1))));
-      table1.addCell(new PdfPCell((Phrase)new Paragraph(loadremovestone.getText(), FontFactory.getFont("Times-Roman", 8.0F, 1))));
-      table1.addCell(new PdfPCell((Phrase)new Paragraph(loadremoveproduct.getText(), FontFactory.getFont("Times-Roman", 8.0F, 1))));
-      table1.addCell(new PdfPCell((Phrase)new Paragraph(temptime.getText(), FontFactory.getFont("Times-Roman", 8.0F, 1))));
-      table1.addCell(new PdfPCell((Phrase)new Paragraph(extraction.getText(), FontFactory.getFont("Times-Roman", 8.0F, 1))));
-      table1.addCell(new PdfPCell((Phrase)new Paragraph(chemicaldosage.getText(), FontFactory.getFont("Times-Roman", 8.0F, 1))));
-      table1.addCell(new PdfPCell((Phrase)new Paragraph(fillemptank.getText(), FontFactory.getFont("Times-Roman", 8.0F, 1))));
-      
-      myDocument.add((com.itextpdf.text.Element)table1);
-      
-      ///////////////////////////////////////////
-      
-      myDocument.add((com.itextpdf.text.Element)new Paragraph("-------------------------------"));
-      myDocument.add((com.itextpdf.text.Element)new Paragraph("Recipe Time In Minutes:    "+min.getText()+"          Minutes.", FontFactory.getFont("Times-Bold", 10.0F, 1)));
-      myDocument.add((com.itextpdf.text.Element)new Paragraph("Recipe Time In Hours:    "+hour.getText()+"          Hours.", FontFactory.getFont("Times-Bold", 10.0F, 1)));
-      myDocument.add((com.itextpdf.text.Element)new Paragraph("-------------------------------"));
-      myDocument.add((com.itextpdf.text.Element)new Paragraph("Total Of Time In Minutes:    "+allrecipetime.getText()+"          Minutes.", FontFactory.getFont("Times-Bold", 10.0F, 1)));
-      myDocument.add((com.itextpdf.text.Element)new Paragraph("Total Of Time In Hours:    "+allrecipetime1.getText()+"          Hours.", FontFactory.getFont("Times-Bold", 10.0F, 1)));
-      myDocument.add((com.itextpdf.text.Element)new Paragraph("--------------------------------------------------------------------------------------------"));
-      JFXTextArea gr = new JFXTextArea();
-      gr.setStyle("-fx-font-size:15;-fx-font-weight:bold;");
-      gr.setLabelFloat(true);
-      gr.setPromptText("Click To Add Some Notes .... ");
-      gr.setMinSize(500.0D, 250.0D);
-      Alert alo = new Alert(Alert.AlertType.INFORMATION);
-      alo.setTitle("Add Notes?");
-      alo.setGraphic((Node)gr);
-      alo.setResizable(false);
-      DialogPane dialogPaney = alo.getDialogPane();
-      dialogPaney.getStylesheets().add(
-      getClass().getResource("cupertino-light.css").toExternalForm());
-      alo.showAndWait();
-      myDocument.add((com.itextpdf.text.Element)new Paragraph(gr.getText(), FontFactory.getFont("Courier-Bold", 12.0F, 1)));
-      myDocument.setPageSize(PageSize.A4.rotate());
-      myDocument.close();
-      Alert alooo = new Alert(Alert.AlertType.CONFIRMATION);
-      alooo.setTitle("Info");
-      alooo.setHeaderText("Info!");
-      alooo.setContentText("Report was generated successfully");
-      alooo.setResizable(true);
-      DialogPane dialogPanep = alooo.getDialogPane();
-      dialogPanep.getStylesheets().add(
-      getClass().getResource("cupertino-light.css").toExternalForm());
-      alooo.showAndWait();
+        com.itextpdf.text.Document document = new com.itextpdf.text.Document(PageSize.A4, 30, 30, 20, 30);
+        PdfWriter.getInstance(document, new FileOutputStream(filePath));
+        document.open();
+
+        BaseColor primaryColor = new BaseColor(0, 102, 204);
+        BaseColor headerColor = new BaseColor(0, 83, 166);
+        BaseColor lightRow = new BaseColor(240, 248, 255);
+        BaseColor textGray = new BaseColor(80, 80, 80);
+
+        // لوجو صغير
+        try {
+            Image logo = Image.getInstance(Files_Dirs.index_dir_X + "\\tandc.png");
+            logo.scaleToFit(130, 130);
+            logo.setAlignment(com.itextpdf.text.Element.ALIGN_CENTER);
+            document.add(logo);
+        } catch (Exception ignored) {}
+
+        // عنوان فخم لكن مضغوط
+        Paragraph title = new Paragraph("Water Consumption Report", FontFactory.getFont(FontFactory.TIMES_BOLD, 20, primaryColor));
+        title.setAlignment(com.itextpdf.text.Element.ALIGN_CENTER);
+        title.setSpacingAfter(6);
+        document.add(title);
+
+        Paragraph subtitle = new Paragraph("Recipe: " + roroname, FontFactory.getFont(FontFactory.TIMES_BOLD, 16, textGray));
+        subtitle.setAlignment(com.itextpdf.text.Element.ALIGN_CENTER);
+        subtitle.setSpacingAfter(8);
+        document.add(subtitle);
+
+        Paragraph datePara = new Paragraph("Report Date: " + dateString, FontFactory.getFont(FontFactory.TIMES_ROMAN, 11));
+        datePara.setAlignment(com.itextpdf.text.Element.ALIGN_CENTER);
+        datePara.setSpacingAfter(12);
+        document.add(datePara);
+
+        // جدول المياه - خط صغير ومضغوط
+        PdfPTable table = new PdfPTable(3);
+        table.setWidthPercentage(95);
+        table.setWidths(new float[]{10f, 50f, 40f});
+        table.setSpacingAfter(10);
+
+        Font headerFont = FontFactory.getFont(FontFactory.TIMES_BOLD, 11, BaseColor.WHITE);
+        Font bodyFont = FontFactory.getFont(FontFactory.TIMES_ROMAN, 10);
+
+        String[] headers = {"Stage", "Stage Name", "Water (Liters)"};
+        for (String h : headers) {
+            PdfPCell cell = new PdfPCell(new Phrase(h, headerFont));
+            cell.setBackgroundColor(headerColor);
+            cell.setHorizontalAlignment(com.itextpdf.text.Element.ALIGN_CENTER);
+            cell.setVerticalAlignment(com.itextpdf.text.Element.ALIGN_MIDDLE);
+            cell.setPadding(6);
+            table.addCell(cell);
+        }
+
+        int stageNo = 1;
+        for (int i = 0; i < list.getItems().size(); i++) {
+            BaseColor rowColor = (stageNo % 2 == 0) ? lightRow : BaseColor.WHITE;
+
+            PdfPCell noCell = new PdfPCell(new Phrase(String.valueOf(stageNo++), bodyFont));
+            noCell.setBackgroundColor(rowColor);
+            noCell.setHorizontalAlignment(com.itextpdf.text.Element.ALIGN_CENTER);
+            noCell.setPadding(6);
+            table.addCell(noCell);
+
+            PdfPCell nameCell = new PdfPCell(new Phrase(stageslist.getItems().get(i).toString(), bodyFont));
+            nameCell.setBackgroundColor(rowColor);
+            nameCell.setPadding(6);
+            table.addCell(nameCell);
+
+            PdfPCell qtyCell = new PdfPCell(new Phrase(list.getItems().get(i).toString() + " Lt.", bodyFont));
+            qtyCell.setBackgroundColor(rowColor);
+            qtyCell.setHorizontalAlignment(com.itextpdf.text.Element.ALIGN_CENTER);
+            qtyCell.setPadding(6);
+            table.addCell(qtyCell);
+        }
+        document.add(table);
+
+        // قسم الملخص - كروت مضغوطة
+        PdfPTable summaryTable = new PdfPTable(2);
+        summaryTable.setWidthPercentage(85);
+        summaryTable.setWidths(new float[]{60f, 40f});
+        summaryTable.setSpacingAfter(10);
+
+        Font labelFont = FontFactory.getFont(FontFactory.TIMES_BOLD, 11, primaryColor);
+        Font valueFont = FontFactory.getFont(FontFactory.TIMES_BOLD, 12, headerColor);
+
+        String[][] summaryData = {
+            {"Total Water (Liters)", sumofliters.getText() + " Lt."},
+            {"Total Water (M³)", sumofliters1.getText() + " M³"},
+            {"Price per M³", waterprice.getText() + " EGP"},
+            {"Total Water Cost", priceofwater.getText() + " EGP"}
+        };
+
+        for (String[] row : summaryData) {
+            PdfPCell labelCell = new PdfPCell(new Phrase(row[0], labelFont));
+            labelCell.setBackgroundColor(new BaseColor(250, 250, 250));
+            labelCell.setPadding(8);
+            labelCell.setBorder(Rectangle.NO_BORDER);
+            summaryTable.addCell(labelCell);
+
+            PdfPCell valueCell = new PdfPCell(new Phrase(row[1], valueFont));
+            valueCell.setBackgroundColor(new BaseColor(230, 240, 255));
+            valueCell.setHorizontalAlignment(com.itextpdf.text.Element.ALIGN_CENTER);
+            valueCell.setPadding(8);
+            valueCell.setBorder(Rectangle.NO_BORDER);
+            summaryTable.addCell(valueCell);
+        }
+        document.add(summaryTable);
+
+        // ملاحظات - اختيارية ومضغوطة
+        JFXTextArea notesArea = new JFXTextArea();
+        notesArea.setPromptText("اكتب ملاحظات إضافية (اختياري)...");
+        notesArea.setMinSize(500, 150);
+
+        Alert notesAlert = new Alert(Alert.AlertType.CONFIRMATION);
+        notesAlert.setTitle("إضافة ملاحظات؟");
+        notesAlert.setHeaderText(null);
+        notesAlert.setGraphic(notesArea);
+        notesAlert.getDialogPane().getStylesheets().add(getClass().getResource("cupertino-light.css").toExternalForm());
+        notesAlert.showAndWait();
+
+        String notes = notesArea.getText().trim();
+        if (!notes.isEmpty()) {
+            Paragraph notesTitle = new Paragraph("Notes:", FontFactory.getFont(FontFactory.TIMES_BOLD, 11, primaryColor));
+            notesTitle.setSpacingAfter(4);
+            document.add(notesTitle);
+
+            Paragraph notesPara = new Paragraph(notes, FontFactory.getFont(FontFactory.COURIER, 10, textGray));
+            notesPara.setSpacingAfter(10);
+            document.add(notesPara);
+        }
+
+        // تذييل صغير
+        Paragraph footer = new Paragraph("Generated on " + dateString, FontFactory.getFont(FontFactory.TIMES_ROMAN, 9, BaseColor.LIGHT_GRAY));
+        footer.setAlignment(com.itextpdf.text.Element.ALIGN_CENTER);
+        document.add(footer);
+
+        document.close();
+
+        Alert success = new Alert(Alert.AlertType.INFORMATION);
+        success.setTitle("تم بنجاح");
+        success.setHeaderText("تم إنشاء تقرير المياه");
+        success.setContentText("التقرير محفوظ على سطح المكتب في صفحة واحدة.");
+        success.getDialogPane().getStylesheets().add(getClass().getResource("cupertino-light.css").toExternalForm());
+        success.showAndWait();
+
+        Desktop.getDesktop().open(new File(filePath));
+
     } catch (Exception e) {
-      JOptionPane.showMessageDialog(null, e);
-    } finally {
-      try {
-       
-      } catch (Exception e) {
+        e.printStackTrace();
+        JOptionPane.showMessageDialog(null, "خطأ في إنشاء التقرير: " + e.getMessage());
+    }
+
+    //////////////////////////// End Report //////////////////////////////
+}
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+@FXML
+void timereportaction(ActionEvent event) throws IOException {
+    //////////////////////////// Start Report //////////////////////////////
+
+    Date currentDate = new Date();
+    SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+    String dateString = sdf.format(currentDate);
+    String fileDate = dateString.replace("/", "_");
+    String repname = "Time_Report_" + fileDate;
+    String reppath = System.getProperty("user.home") + "\\Desktop";
+
+    FileChooser dialog = new FileChooser();
+    dialog.setInitialDirectory(new File(reppath));
+    dialog.setInitialFileName(repname);
+    dialog.getExtensionFilters().add(new FileChooser.ExtensionFilter("PDF Files", "*.pdf"));
+    File dialogResult = dialog.showSaveDialog(null);
+    if (dialogResult == null) return;
+
+    String filePath = dialogResult.getAbsolutePath();
+
+    try {
+        com.itextpdf.text.Document document = new com.itextpdf.text.Document(PageSize.A4, 30, 30, 20, 30);
+        PdfWriter.getInstance(document, new FileOutputStream(filePath));
+        document.open();
+
+        BaseColor primaryColor = new BaseColor(0, 102, 204);
+        BaseColor headerColor = new BaseColor(0, 83, 166);
+        BaseColor accentColor = new BaseColor(0, 150, 136);
+        BaseColor lightRow = new BaseColor(240, 248, 255);
+        BaseColor textGray = new BaseColor(70, 70, 70);
+
+        // لوجو
+        try {
+            Image logo = Image.getInstance(Files_Dirs.index_dir_X + "\\tandc.png");
+            logo.scaleToFit(130, 130);
+            logo.setAlignment(com.itextpdf.text.Element.ALIGN_CENTER);
+            document.add(logo);
+        } catch (Exception ignored) {}
+
+        // إدخال اسم الوصفة
+        JFXTextField recipeField = new JFXTextField();
+        recipeField.setStyle("-fx-font-size:15;-fx-font-weight:bold;");
+        recipeField.setPromptText("Click To Add Recipe Name ....");
+        recipeField.setMinWidth(400);
+
+        Alert recipeAlert = new Alert(Alert.AlertType.INFORMATION);
+        recipeAlert.setTitle("Add Recipe Name!");
+        recipeAlert.setGraphic(recipeField);
+        recipeAlert.getDialogPane().getStylesheets().add(
+                getClass().getResource("cupertino-light.css").toExternalForm());
+        recipeAlert.showAndWait();
+
+        String recipeName = recipeField.getText().trim();
+        if (recipeName.isEmpty()) recipeName = "غير محدد";
+
+        // عنوان
+        Paragraph title = new Paragraph("Time Analysis Report", FontFactory.getFont(FontFactory.TIMES_BOLD, 20, primaryColor));
+        title.setAlignment(com.itextpdf.text.Element.ALIGN_CENTER);
+        title.setSpacingAfter(6);
+        document.add(title);
+
+        Paragraph subtitle = new Paragraph("For Recipe: " + recipeName, FontFactory.getFont(FontFactory.TIMES_BOLD, 16, textGray));
+        subtitle.setAlignment(com.itextpdf.text.Element.ALIGN_CENTER);
+        subtitle.setSpacingAfter(10);
+        document.add(subtitle);
+
+        Paragraph datePara = new Paragraph("Report Date: " + dateString, FontFactory.getFont(FontFactory.TIMES_ROMAN, 11));
+        datePara.setAlignment(com.itextpdf.text.Element.ALIGN_CENTER);
+        datePara.setSpacingAfter(12);
+        document.add(datePara);
+
+        // جدول المراحل
+        PdfPTable stagesTable = new PdfPTable(2);
+        stagesTable.setWidthPercentage(90);
+        stagesTable.setWidths(new float[]{15f, 85f});
+        stagesTable.setSpacingAfter(10);
+
+        Font headerFont = FontFactory.getFont(FontFactory.TIMES_BOLD, 11, BaseColor.WHITE);
+        Font bodyFont = FontFactory.getFont(FontFactory.TIMES_ROMAN, 10);
+
+        PdfPCell h1 = new PdfPCell(new Phrase("Stage No.", headerFont));
+        h1.setBackgroundColor(headerColor);
+        h1.setHorizontalAlignment(com.itextpdf.text.Element.ALIGN_CENTER);
+        h1.setPadding(6);
+        stagesTable.addCell(h1);
+
+        PdfPCell h2 = new PdfPCell(new Phrase("Duration (Minutes)", headerFont));
+        h2.setBackgroundColor(headerColor);
+        h2.setHorizontalAlignment(com.itextpdf.text.Element.ALIGN_CENTER);
+        h2.setPadding(6);
+        stagesTable.addCell(h2);
+
+        int stageNo = 1;
+        for (int i = 0; i < timelist.getItems().size(); i++) {
+            BaseColor rowColor = (stageNo % 2 == 0) ? lightRow : BaseColor.WHITE;
+
+            PdfPCell noCell = new PdfPCell(new Phrase(String.valueOf(stageNo++), bodyFont));
+            noCell.setBackgroundColor(rowColor);
+            noCell.setHorizontalAlignment(com.itextpdf.text.Element.ALIGN_CENTER);
+            noCell.setPadding(6);
+            stagesTable.addCell(noCell);
+
+            PdfPCell timeCell = new PdfPCell(new Phrase(timelist.getItems().get(i).toString() + " Minutes", bodyFont));
+            timeCell.setBackgroundColor(rowColor);
+            timeCell.setPadding(6);
+            stagesTable.addCell(timeCell);
+        }
+        document.add(stagesTable);
+
+        // جدول التفاصيل الإضافية
+        PdfPTable detailsTable = new PdfPTable(8);
+        detailsTable.setWidthPercentage(100);
+        detailsTable.setWidths(new float[]{12.5f, 12.5f, 12.5f, 12.5f, 12.5f, 12.5f, 12.5f, 12.5f});
+        detailsTable.setSpacingAfter(10);
+
+        String[] detailHeaders = {"Stone Path", "Recipe Time", "Load/Remove Stone", "Load/Remove Product",
+                                  "Temp Time", "Extraction", "Chemical Dosage", "Fill/Empty Tank"};
+        for (String h : detailHeaders) {
+            PdfPCell cell = new PdfPCell(new Phrase(h, headerFont));
+            cell.setBackgroundColor(headerColor);
+            cell.setHorizontalAlignment(com.itextpdf.text.Element.ALIGN_CENTER);
+            cell.setPadding(5);
+            detailsTable.addCell(cell);
+        }
+
+        String[] values = {stonepath.getText(), recipetime.getText(), loadremovestone.getText(), loadremoveproduct.getText(),
+                           temptime.getText(), extraction.getText(), chemicaldosage.getText(), fillemptank.getText()};
+        for (String v : values) {
+            PdfPCell cell = new PdfPCell(new Phrase(v, bodyFont));
+            cell.setBackgroundColor(new BaseColor(245, 250, 255));
+            cell.setHorizontalAlignment(com.itextpdf.text.Element.ALIGN_CENTER);
+            cell.setPadding(5);
+            detailsTable.addCell(cell);
+        }
+        document.add(detailsTable);
+
+        // الملخص النهائي زي القديم
+        document.add(new Paragraph("-------------------------------"));
+        document.add(new Paragraph("Recipe Time In Minutes: " + min.getText() + " Minutes.", FontFactory.getFont(FontFactory.TIMES_BOLD, 11, accentColor)));
+        document.add(new Paragraph("Recipe Time In Hours: " + hour.getText() + " Hours.", FontFactory.getFont(FontFactory.TIMES_BOLD, 11, accentColor)));
+        document.add(new Paragraph("-------------------------------"));
+        document.add(new Paragraph("Total Of Time In Minutes: " + allrecipetime.getText() + " Minutes.", FontFactory.getFont(FontFactory.TIMES_BOLD, 12, primaryColor)));
+        document.add(new Paragraph("Total Of Time In Hours: " + allrecipetime1.getText() + " Hours.", FontFactory.getFont(FontFactory.TIMES_BOLD, 12, primaryColor)));
+        document.add(new Paragraph("-------------------------------"));
+
+        // الملاحظات - رجعتها زي القديم
+        JFXTextArea notesArea = new JFXTextArea();
+        notesArea.setStyle("-fx-font-size:15;-fx-font-weight:bold;");
+        notesArea.setPromptText("Click To Add Some Notes .... ");
+        notesArea.setMinSize(500.0D, 200.0D);
+
+        Alert notesAlert = new Alert(Alert.AlertType.INFORMATION);
+        notesAlert.setTitle("Add Notes?");
+        notesAlert.setGraphic(notesArea);
+        notesAlert.getDialogPane().getStylesheets().add(
+                getClass().getResource("cupertino-light.css").toExternalForm());
+        notesAlert.showAndWait();
+
+        String notes = notesArea.getText().trim();
+        if (!notes.isEmpty()) {
+            document.add(new Paragraph("Additional Notes:", FontFactory.getFont(FontFactory.TIMES_BOLD, 11, primaryColor)));
+            document.add(new Paragraph(notes, FontFactory.getFont(FontFactory.COURIER, 10, textGray)));
+        }
+
+        document.close();
+
+        Alert success = new Alert(Alert.AlertType.CONFIRMATION);
+        success.setTitle("Info");
+        success.setHeaderText("Info!");
+        success.setContentText("Time Report was generated successfully");
+        success.getDialogPane().getStylesheets().add(
+                getClass().getResource("cupertino-light.css").toExternalForm());
+        success.showAndWait();
+
+        Desktop.getDesktop().open(new File(filePath));
+
+    } catch (Exception e) {
+        e.printStackTrace();
         JOptionPane.showMessageDialog(null, e);
-      } 
-    } 
-    Desktop de = Desktop.getDesktop();
-    de.open(new File(reppath + "\\" + repname + ".pdf"));
-    ////
-        
-        ////////////////////////////End Report////////////////////////////////
-
-
     }
-    
-    
-    
-    
-    
+
+    //////////////////////////// End Report //////////////////////////////
+}
     
     
     
@@ -2518,133 +2593,146 @@ totallist.getItems().clear();
     
     
     @FXML
-    void chereportaction(ActionEvent event) throws IOException {
-        
-          ////////////////////////////Start Report//////////////////////////////
-        
-    Date currentDate = GregorianCalendar.getInstance().getTime();
-    DateFormat df = DateFormat.getDateInstance();
-    String dateString = df.format(currentDate);
-    Date d = new Date();
+void chereportaction(ActionEvent event) throws IOException {
+    //////////////////////////// Start Report //////////////////////////////
+
+    Date currentDate = new Date();
     SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
-    String timeString = sdf.format(d);
-    String value0 = timeString;
-    String value00 = value0.replace("/", "_");
-    String repname = "Chemicals_Report_Of_" + value00;
+    String dateString = sdf.format(currentDate);
+    String fileDate = dateString.replace("/", "_");
+    String repname = "Chemicals_Report_" + fileDate;
     String reppath = System.getProperty("user.home") + "\\Desktop";
+
     FileChooser dialog = new FileChooser();
     dialog.setInitialDirectory(new File(reppath));
     dialog.setInitialFileName(repname);
-    dialog.getExtensionFilters().add(new FileChooser.ExtensionFilter("PDF Files", new String[] { "*.pdf" }));
+    dialog.getExtensionFilters().add(new FileChooser.ExtensionFilter("PDF Files", "*.pdf"));
     File dialogResult = dialog.showSaveDialog(null);
-    String filePath = dialogResult.getAbsolutePath().toString();
+    if (dialogResult == null) return;
+
+    String filePath = dialogResult.getAbsolutePath();
+
     try {
-      DateFormat dff = new SimpleDateFormat("dd/MM/yyyy");
-      Date dd = new Date();
-      String todate = dff.format(dd);
-      Calendar cal = Calendar.getInstance();
-      cal.add(5, -2);
-      Date d1 = cal.getTime();
-      String fromdate = dff.format(d1);
-      com.itextpdf.text.Document myDocument = new com.itextpdf.text.Document();
-      PdfWriter myWriter = PdfWriter.getInstance(myDocument, new FileOutputStream(filePath));
-      PdfPTable table = new PdfPTable(7);
-      table.size();
-      //table.setHorizontalAlignment(1);
-      myDocument.open();
-      float[] columnWidths = { 11.0F, 11.0F,11.0F,11.0F,11.0F,11.0F ,11.0F };
-      table.setWidths(columnWidths);
-      table.setWidthPercentage(100.0F);
-      Image image = Image.getInstance(Files_Dirs.index_dir_X + "\\tandc.png");
-      myDocument.add((com.itextpdf.text.Element)image);
-      //Input Notes.
-      JFXTextField grr = new JFXTextField();
-      grr.setStyle("-fx-font-size:15;-fx-font-weight:bold;");
-      grr.setLabelFloat(true);
-      grr.setPromptText("Click To Add Recipe Name .... ");
-      grr.setMinSize(500.0D, 250.0D);
-      Alert aloo = new Alert(Alert.AlertType.INFORMATION);
-      aloo.setTitle("Add Recipe Name!");
-      aloo.setGraphic((Node)grr);
-      aloo.setResizable(false);
-      DialogPane dialogPane = aloo.getDialogPane();
-      dialogPane.getStylesheets().add(
-      getClass().getResource("cupertino-light.css").toExternalForm());
-      aloo.showAndWait();
-      
-      myDocument.add((com.itextpdf.text.Element)new Paragraph("--------------------"));
-      myDocument.add((com.itextpdf.text.Element)new Paragraph("Chemicals Report For "+grr.getText()+" Recipe. ", FontFactory.getFont("Times-Bold", 10.0F, 1)));
-      myDocument.add((com.itextpdf.text.Element)new Paragraph("-------------------------------------------------------------------------------------------"));
-      table.addCell(new PdfPCell((Phrase)new Paragraph("Number Of Stage", FontFactory.getFont("Times-Roman", 6.0F, 1))));
-      table.addCell(new PdfPCell((Phrase)new Paragraph("Amount", FontFactory.getFont("Times-Roman", 6.0F, 1))));
-      table.addCell(new PdfPCell((Phrase)new Paragraph("Unit", FontFactory.getFont("Times-Roman", 6.0F, 1))));
-      table.addCell(new PdfPCell((Phrase)new Paragraph("Dilution", FontFactory.getFont("Times-Roman", 6.0F, 1))));
-      table.addCell(new PdfPCell((Phrase)new Paragraph("Price", FontFactory.getFont("Times-Roman", 6.0F, 1))));
-      table.addCell(new PdfPCell((Phrase)new Paragraph("Total Price", FontFactory.getFont("Times-Roman", 6.0F, 1))));
-      table.addCell(new PdfPCell((Phrase)new Paragraph("Chemical Name", FontFactory.getFont("Times-Roman", 6.0F, 1))));
-      int no=0;
-      int stageno=1;
-      while (no<amounts.getItems().size()) {
-        table.addCell(new PdfPCell((Phrase)new Paragraph(Integer.toString(stageno++), FontFactory.getFont("Times-Roman", 6.0F, 0))));
-        table.addCell(new PdfPCell((Phrase)new Paragraph(amounts.getItems().get(no).toString(), FontFactory.getFont("Times-Roman", 6.0F, 0))));
-        table.addCell(new PdfPCell((Phrase)new Paragraph(units.getItems().get(no).toString(), FontFactory.getFont("Times-Roman", 6.0F, 0))));
-        table.addCell(new PdfPCell((Phrase)new Paragraph(dily.getItems().get(no).toString(), FontFactory.getFont("Times-Roman", 6.0F, 0))));
-        table.addCell(new PdfPCell((Phrase)new Paragraph(pricelist.getItems().get(no).toString(), FontFactory.getFont("Times-Roman", 6.0F, 0))));
-        table.addCell(new PdfPCell((Phrase)new Paragraph(totallist.getItems().get(no).toString(), FontFactory.getFont("Times-Roman", 6.0F, 0))));
-        table.addCell(new PdfPCell((Phrase)new Paragraph(chelist.getItems().get(no).toString(), FontFactory.getFont("Times-Roman", 6.0F, 0))));
-        no++;
-      } 
-      myDocument.add((com.itextpdf.text.Element)table);
-      myDocument.add((com.itextpdf.text.Element)new Paragraph("-------------------------------"));
-      myDocument.add((com.itextpdf.text.Element)new Paragraph("Total Of Prices:    "+totallabell.getText()+"          $(USD).", FontFactory.getFont("Times-Bold", 8.0F, 1)));
-      myDocument.add((com.itextpdf.text.Element)new Paragraph("Sum Of Garments:    "+pcs.getText()+"          PCS.", FontFactory.getFont("Times-Bold", 8.0F, 1)));
-      myDocument.add((com.itextpdf.text.Element)new Paragraph("One Garment Price:    "+onegarment.getText()+"          $(USD).", FontFactory.getFont("Times-Bold", 8.0F, 1)));
-      
-      myDocument.add((com.itextpdf.text.Element)new Paragraph("--------------------------------------------------------------------------------------------"));
-      JFXTextArea gr = new JFXTextArea();
-      gr.setStyle("-fx-font-size:15;-fx-font-weight:bold;");
-      gr.setLabelFloat(true);
-      gr.setPromptText("Click To Add Some Notes .... ");
-      gr.setMinSize(500.0D, 250.0D);
-      Alert alo = new Alert(Alert.AlertType.INFORMATION);
-      alo.setTitle("Add Notes?");
-      alo.setGraphic((Node)gr);
-      alo.setResizable(false);
-      DialogPane dialogPaneu = alo.getDialogPane();
-      dialogPaneu.getStylesheets().add(
-      getClass().getResource("cupertino-light.css").toExternalForm());
-      alo.showAndWait();
-      myDocument.add((com.itextpdf.text.Element)new Paragraph(gr.getText(), FontFactory.getFont("Courier-Bold", 10.0F, 1)));
-      myDocument.setPageSize(PageSize.A4.rotate());
-      myDocument.close();
-      Alert alooo = new Alert(Alert.AlertType.CONFIRMATION);
-      alooo.setTitle("Info");
-      alooo.setHeaderText("Info!");
-      alooo.setContentText("Report was generated successfully");
-      alooo.setResizable(true);
-      DialogPane dialogPanye = alooo.getDialogPane();
-      dialogPanye.getStylesheets().add(
-      getClass().getResource("cupertino-light.css").toExternalForm());
-      alooo.showAndWait();
+        com.itextpdf.text.Document document = new com.itextpdf.text.Document(PageSize.A4, 30, 30, 20, 30);
+        PdfWriter.getInstance(document, new FileOutputStream(filePath));
+        document.open();
+
+        BaseColor primaryColor = new BaseColor(0, 102, 204);
+        BaseColor headerColor = new BaseColor(0, 83, 166);
+        BaseColor lightRow = new BaseColor(240, 248, 255);
+        BaseColor textGray = new BaseColor(70, 70, 70);
+
+        // لوجو
+        try {
+            Image logo = Image.getInstance(Files_Dirs.index_dir_X + "\\tandc.png");
+            logo.scaleToFit(130, 130);
+            logo.setAlignment(com.itextpdf.text.Element.ALIGN_CENTER);
+            document.add(logo);
+        } catch (Exception ignored) {}
+
+        // إدخال اسم الوصفة
+        JFXTextField recipeField = new JFXTextField();
+        recipeField.setStyle("-fx-font-size:15;-fx-font-weight:bold;");
+        recipeField.setPromptText("Click To Add Recipe Name ....");
+        recipeField.setMinWidth(400);
+
+        Alert recipeAlert = new Alert(Alert.AlertType.INFORMATION);
+        recipeAlert.setTitle("Add Recipe Name!");
+        recipeAlert.setGraphic(recipeField);
+        recipeAlert.getDialogPane().getStylesheets().add(
+                getClass().getResource("cupertino-light.css").toExternalForm());
+        recipeAlert.showAndWait();
+
+        String recipeName = recipeField.getText().trim();
+        if (recipeName.isEmpty()) recipeName = "غير محدد";
+
+        // عنوان
+        Paragraph title = new Paragraph("Chemicals Report", FontFactory.getFont(FontFactory.TIMES_BOLD, 20, primaryColor));
+        title.setAlignment(com.itextpdf.text.Element.ALIGN_CENTER);
+        title.setSpacingAfter(6);
+        document.add(title);
+
+        Paragraph subtitle = new Paragraph("For " + recipeName + " Recipe", FontFactory.getFont(FontFactory.TIMES_BOLD, 16, textGray));
+        subtitle.setAlignment(com.itextpdf.text.Element.ALIGN_CENTER);
+        subtitle.setSpacingAfter(12);
+        document.add(subtitle);
+
+        // جدول الكيماويات
+        PdfPTable table = new PdfPTable(7);
+        table.setWidthPercentage(100);
+        table.setWidths(new float[]{8f, 11f, 10f, 11f, 12f, 13f, 35f});
+        table.setSpacingAfter(10);
+
+        Font headerFont = FontFactory.getFont(FontFactory.TIMES_BOLD, 10, BaseColor.WHITE);
+        Font bodyFont = FontFactory.getFont(FontFactory.TIMES_ROMAN, 9);
+
+        String[] headers = {"Stage", "Amount", "Unit", "Dilution", "Price", "Total Price", "Chemical Name"};
+        for (String h : headers) {
+            PdfPCell cell = new PdfPCell(new Phrase(h, headerFont));
+            cell.setBackgroundColor(headerColor);
+            cell.setHorizontalAlignment(com.itextpdf.text.Element.ALIGN_CENTER);
+            cell.setPadding(5);
+            table.addCell(cell);
+        }
+
+        int stageNo = 1;
+        for (int i = 0; i < amounts.getItems().size(); i++) {
+            BaseColor rowColor = (stageNo % 2 == 0) ? lightRow : BaseColor.WHITE;
+
+            table.addCell(new PdfPCell(new Phrase(String.valueOf(stageNo++), bodyFont)) {{setBackgroundColor(rowColor); setHorizontalAlignment(com.itextpdf.text.Element.ALIGN_CENTER); setPadding(5);}});
+            table.addCell(new PdfPCell(new Phrase(amounts.getItems().get(i).toString(), bodyFont)) {{setBackgroundColor(rowColor); setHorizontalAlignment(com.itextpdf.text.Element.ALIGN_CENTER); setPadding(5);}});
+            table.addCell(new PdfPCell(new Phrase(units.getItems().get(i).toString(), bodyFont)) {{setBackgroundColor(rowColor); setHorizontalAlignment(com.itextpdf.text.Element.ALIGN_CENTER); setPadding(5);}});
+            table.addCell(new PdfPCell(new Phrase(dily.getItems().get(i).toString(), bodyFont)) {{setBackgroundColor(rowColor); setHorizontalAlignment(com.itextpdf.text.Element.ALIGN_CENTER); setPadding(5);}});
+            table.addCell(new PdfPCell(new Phrase(pricelist.getItems().get(i).toString(), bodyFont)) {{setBackgroundColor(rowColor); setHorizontalAlignment(com.itextpdf.text.Element.ALIGN_CENTER); setPadding(5);}});
+            table.addCell(new PdfPCell(new Phrase(totallist.getItems().get(i).toString(), bodyFont)) {{setBackgroundColor(rowColor); setHorizontalAlignment(com.itextpdf.text.Element.ALIGN_CENTER); setPadding(5);}});
+            table.addCell(new PdfPCell(new Phrase(chelist.getItems().get(i).toString(), bodyFont)) {{setBackgroundColor(rowColor); setPadding(5);}});
+        }
+        document.add(table);
+
+        // الملخص النهائي زي الكود الأول بالضبط
+        document.add(new Paragraph("-------------------------------"));
+        document.add(new Paragraph("Total Of Prices: " + totallabell.getText() + " $(USD).", FontFactory.getFont(FontFactory.TIMES_BOLD, 11, primaryColor)));
+        document.add(new Paragraph("Sum Of Garments: " + pcs.getText() + " PCS.", FontFactory.getFont(FontFactory.TIMES_BOLD, 11, primaryColor)));
+        document.add(new Paragraph("One Garment Price: " + onegarment.getText() + " $(USD).", FontFactory.getFont(FontFactory.TIMES_BOLD, 11, primaryColor)));
+        document.add(new Paragraph("--------------------------------------------------------------------------------------------"));
+
+        // الملاحظات - رجعتها زي القديم
+        JFXTextArea notesArea = new JFXTextArea();
+        notesArea.setStyle("-fx-font-size:15;-fx-font-weight:bold;");
+        notesArea.setPromptText("Click To Add Some Notes .... ");
+        notesArea.setMinSize(500.0D, 200.0D);
+
+        Alert notesAlert = new Alert(Alert.AlertType.INFORMATION);
+        notesAlert.setTitle("Add Notes?");
+        notesAlert.setGraphic(notesArea);
+        notesAlert.getDialogPane().getStylesheets().add(
+                getClass().getResource("cupertino-light.css").toExternalForm());
+        notesAlert.showAndWait();
+
+        String notes = notesArea.getText().trim();
+        if (!notes.isEmpty()) {
+            document.add(new Paragraph(notes, FontFactory.getFont(FontFactory.COURIER_BOLD, 10)));
+        }
+
+        document.close();
+
+        Alert success = new Alert(Alert.AlertType.CONFIRMATION);
+        success.setTitle("Info");
+        success.setHeaderText("Info!");
+        success.setContentText("Report was generated successfully");
+        success.getDialogPane().getStylesheets().add(
+                getClass().getResource("cupertino-light.css").toExternalForm());
+        success.showAndWait();
+
+        Desktop.getDesktop().open(new File(filePath));
+
     } catch (Exception e) {
-      JOptionPane.showMessageDialog(null, e);
-    } finally {
-      try {
-       
-      } catch (Exception e) {
+        e.printStackTrace();
         JOptionPane.showMessageDialog(null, e);
-      } 
-    } 
-    Desktop de = Desktop.getDesktop();
-    de.open(new File(reppath + "\\" + repname + ".pdf"));
-    ////
-        
-        ////////////////////////////End Report////////////////////////////////
-
-
     }
-    
-    
+
+    //////////////////////////// End Report //////////////////////////////
+}
     
     
     

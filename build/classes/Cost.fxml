@@ -29,17 +29,17 @@
                   <MenuItem fx:id="createnewrecipe" mnemonicParsing="false" onAction="#createnewrecipeaction" text="Create new recipe" visible="false" />
                   <MenuItem fx:id="openarecipe" mnemonicParsing="false" onAction="#openarecipeaction" text="Open a recipe (Simple)" visible="false" />
                   <MenuItem fx:id="opennewrecipeadv" mnemonicParsing="false" onAction="#opennewrecipeadvaction" text="Open a new recipe" />
-                  <MenuItem fx:id="converttosystem" mnemonicParsing="false" onAction="#converttosystemaction" text="Convert an excel recipe" visible="false" />
+                  <MenuItem fx:id="converttosystem" mnemonicParsing="false" onAction="#converttosystemaction" text="Convert an excel recipe" />
                   <MenuItem fx:id="converttoexcel" mnemonicParsing="false" onAction="#converttoexcelaction" text="Export recipe to excel" visible="false" />
                   <Menu fx:id="recentfiles" mnemonicParsing="false" text="Recent files" />
                   <SeparatorMenuItem mnemonicParsing="false" />
-                  <MenuItem fx:id="fulll" mnemonicParsing="false" onAction="#fulllreportaction" text="Full Report" visible="false" />
+                  <MenuItem fx:id="fulll" mnemonicParsing="false" onAction="#fulllreportaction" text="Full Report" />
                   <SeparatorMenuItem mnemonicParsing="false" />
-                  <MenuItem fx:id="savetodb" disable="true" mnemonicParsing="false" onAction="#savetodbaction" text="Save To DataBase" visible="false" />
-                  <MenuItem fx:id="displaydata" mnemonicParsing="false" onAction="#displaydataaction" text="Display Data" visible="false" />
-                  <MenuItem mnemonicParsing="false" onAction="#fullreportaction" text="Save chemical info to file" visible="false" />
+                  <MenuItem fx:id="savetodb" disable="true" mnemonicParsing="false" onAction="#savetodbaction" text="Save To DataBase" />
+                  <MenuItem fx:id="displaydata" mnemonicParsing="false" onAction="#displaydataaction" text="Display Data" />
+                  <MenuItem mnemonicParsing="false" onAction="#fullreportaction" text="Save chemical info to file" />
                   <SeparatorMenuItem mnemonicParsing="false" />
-                  <Menu mnemonicParsing="false" text="Fix Recipe Chemicals" visible="false">
+                  <Menu mnemonicParsing="false" text="Fix Recipe Chemicals">
                     <items>
                         <MenuItem fx:id="fix" mnemonicParsing="false" onAction="#fixaction" text="Fix One" />
                       <MenuItem fx:id="fixmul" mnemonicParsing="false" onAction="#fixmulaction" text="Fix Multiple" />
@@ -63,7 +63,7 @@
                   </AnchorPane>
               </content>
             </Tab>
-            <Tab disable="true" text="Water Calculator">
+            <Tab text="Water Calculator">
               <content>
                 <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
@@ -170,7 +170,7 @@
                   </AnchorPane>
               </content>
             </Tab>
-            <Tab disable="true" text="Chemicals Calculator">
+            <Tab text="Chemicals Calculator">
               <content>
                 <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="679.0">
                      <children>
