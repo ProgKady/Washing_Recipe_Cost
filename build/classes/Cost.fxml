@@ -29,6 +29,7 @@
                   <MenuItem fx:id="createnewrecipe" mnemonicParsing="false" onAction="#createnewrecipeaction" text="Create new recipe" visible="false" />
                   <MenuItem fx:id="openarecipe" mnemonicParsing="false" onAction="#openarecipeaction" text="Open a recipe (Simple)" visible="false" />
                   <MenuItem fx:id="opennewrecipeadv" mnemonicParsing="false" onAction="#opennewrecipeadvaction" text="Open a new recipe" />
+                  <MenuItem mnemonicParsing="false" onAction="#printPilotDirectory" text="Print the opened recipe" />
                   <MenuItem fx:id="converttosystem" mnemonicParsing="false" onAction="#converttosystemaction" text="Convert an excel recipe" />
                   <MenuItem fx:id="converttoexcel" mnemonicParsing="false" onAction="#converttoexcelaction" text="Export recipe to excel" visible="false" />
                   <Menu fx:id="recentfiles" mnemonicParsing="false" text="Recent files" />
