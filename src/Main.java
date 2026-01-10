@@ -16,7 +16,8 @@ public class Main extends Application {
       Scene scene = new Scene(root);
       stage.setTitle("Coaster By Kadysoft Ltd..");
       stage.centerOnScreen();
-      stage.setResizable(false);
+      stage.setResizable(true);
+      stage.setMaximized(true);
       stage.centerOnScreen();
       stage.setScene(scene);
       stage.show();

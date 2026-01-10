@@ -4,23 +4,26 @@
 <?import com.jfoenix.controls.JFXTabPane?>
 <?import com.jfoenix.controls.JFXTextArea?>
 <?import com.jfoenix.controls.JFXTextField?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.Menu?>
 <?import javafx.scene.control.MenuBar?>
 <?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.SeparatorMenuItem?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.effect.DropShadow?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.web.WebView?>
 
-<AnchorPane id="AnchorPane" prefHeight="982.0" prefWidth="1496.0" stylesheets="@primer-light.css" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CostController">
-   <children>
-      <MenuBar layoutX="-3.0" layoutY="-2.0" prefHeight="42.0" prefWidth="1502.0" style="-fx-font-size: 15; -fx-font-weight: bold;">
+<BorderPane stylesheets="@cupertino-light.css" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CostController">
+   <top>
+      <MenuBar prefHeight="42.0" prefWidth="1502.0" style="-fx-font-size: 15; -fx-font-weight: bold;" BorderPane.alignment="CENTER">
         <menus>
           <Menu mnemonicParsing="false" text="File">
             <items>
@@ -52,165 +55,362 @@
           </Menu>
         </menus>
       </MenuBar>
-      <JFXTabPane layoutY="47.0" prefHeight="935.0" prefWidth="1499.0">
+   </top>
+   <center>
+      <JFXTabPane prefHeight="935.0" prefWidth="1499.0" BorderPane.alignment="CENTER">
          <tabs>
             <Tab text="Recipe Preview">
               <content>
-                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
-                     <children>
-                        <WebView fx:id="webview" layoutY="-2.0" prefHeight="912.0" prefWidth="1499.0" />
-                        <JFXButton fx:id="updatecalcs" buttonType="RAISED" layoutX="676.0" layoutY="438.0" onAction="#updatecalcsaction" opacity="0.5" style="-fx-background-radius: 3em; -fx-font-size: 15; -fx-font-weight: bold; -fx-background-color: #063970; -fx-text-fill: white;" text="Update Calculations" visible="false" />
-                     </children>
-                  </AnchorPane>
+                  <BorderPane>
+                     <center>
+                        <StackPane prefHeight="150.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+                           <children>
+                              <WebView fx:id="webview" prefHeight="912.0" prefWidth="1499.0" />
+                              <JFXButton fx:id="updatecalcs" buttonType="RAISED" onAction="#updatecalcsaction" opacity="0.5" style="-fx-background-radius: 3em; -fx-font-size: 15; -fx-font-weight: bold; -fx-background-color: #007aff; -fx-text-fill: white;" text="Update Calculations" visible="false" />
+                           </children>
+                        </StackPane>
+                     </center>
+                  </BorderPane>
               </content>
             </Tab>
             <Tab text="Water Calculator">
               <content>
-                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
-                     <children>
-                        <Pane fx:id="waterpane" disable="true" prefHeight="910.0" prefWidth="1499.0">
+                  <BorderPane fx:id="waterpane">
+                     <left>
+                        <HBox prefHeight="900.0" prefWidth="335.0" spacing="15.0" BorderPane.alignment="CENTER">
                            <children>
-                              <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#f8ecc9" height="229.0" layoutX="993.0" layoutY="345.0" stroke="BLACK" strokeType="INSIDE" width="475.0" />
-                              <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#f8ecc9" height="337.0" layoutX="14.0" layoutY="91.0" stroke="BLACK" strokeType="INSIDE" width="500.0" />
-                              <ListView fx:id="list" editable="true" layoutX="784.0" layoutY="4.0" prefHeight="900.0" prefWidth="201.0" style="-fx-font-weight: bold;" />
-                              <JFXButton fx:id="load" buttonType="RAISED" layoutX="209.0" layoutY="113.0" onAction="#loadaction" prefHeight="32.0" prefWidth="109.0" style="-fx-background-color: #12c9ff; -fx-font-weight: bold; -fx-background-radius: 3em;" text="Get Water" />
-                              <Label layoutX="1016.0" layoutY="534.0" prefHeight="20.0" prefWidth="39.0" text="=" />
-                              <Label fx:id="sumofliters" alignment="CENTER" layoutX="1066.0" layoutY="527.0" prefHeight="35.0" prefWidth="306.0" style="-fx-background-color: white; -fx-font-weight: bold;" text="0" />
-                              <JFXTextField fx:id="waterprice" alignment="CENTER" labelFloat="true" layoutX="142.0" layoutY="224.0" onKeyReleased="#waterrel" prefHeight="32.0" prefWidth="250.0" promptText="Unit Price" style="-fx-background-color: yellow; -fx-font-weight: bold;" text="9.02" />
-                              <JFXButton fx:id="crop" buttonType="RAISED" layoutX="217.0" layoutY="292.0" onAction="#cropaction" prefHeight="32.0" prefWidth="101.0" style="-fx-background-color: #12c9ff; -fx-font-weight: bold; -fx-background-radius: 3em;" text="Calculate" />
-                              <JFXTextField fx:id="priceofwater" alignment="CENTER" editable="false" labelFloat="true" layoutX="25.0" layoutY="367.0" prefHeight="32.0" prefWidth="476.0" promptText="Cost Of Water ..." style="-fx-font-weight: bold;" />
-                              <Label layoutX="1404.0" layoutY="529.0" prefHeight="20.0" prefWidth="68.0" style="-fx-font-weight: bold; -fx-font-size: 20px;" text="Lt." />
-                              <Label fx:id="sumofliters1" alignment="CENTER" layoutX="1064.0" layoutY="348.0" prefHeight="35.0" prefWidth="305.0" style="-fx-background-color: white; -fx-font-weight: bold;" text="0" />
-                              <Label layoutX="1398.0" layoutY="350.0" prefHeight="20.0" prefWidth="40.0" style="-fx-font-weight: bold; -fx-font-size: 20px;" text="M3" />
-                              <Label layoutX="1011.0" layoutY="355.0" prefHeight="20.0" prefWidth="38.0" text="=" />
-                              <JFXButton fx:id="waterreport" buttonType="RAISED" layoutX="186.0" layoutY="761.0" onAction="#waterreportaction" prefHeight="32.0" prefWidth="164.0" style="-fx-background-color: #d4723d; -fx-font-weight: bold; -fx-background-radius: 3em;" text="Water Report" />
-                              <ListView fx:id="stageslist" editable="true" layoutX="562.0" layoutY="5.0" prefHeight="900.0" prefWidth="201.0" style="-fx-font-weight: bold;" />
+                              <ListView fx:id="stageslist" editable="true" prefHeight="900.0" prefWidth="201.0" style="-fx-font-weight: bold;" />
+                              <ListView fx:id="list" editable="true" prefHeight="900.0" prefWidth="201.0" style="-fx-font-weight: bold;" />
                            </children>
-                        </Pane>
-                     </children>
-                  </AnchorPane>
+                           <padding>
+                              <Insets bottom="20.0" left="10.0" right="10.0" top="20.0" />
+                           </padding>
+                        </HBox>
+                     </left>
+                     <center>
+                        <HBox prefHeight="900.0" prefWidth="377.0" BorderPane.alignment="CENTER">
+                           <children>
+                              <VBox alignment="CENTER" prefHeight="868.0" prefWidth="640.0" spacing="20.0">
+                                 <children>
+                                    <JFXButton fx:id="load" buttonType="RAISED" onAction="#loadaction" prefHeight="32.0" prefWidth="109.0" style="-fx-background-color: #007aff; -fx-font-weight: bold; -fx-background-radius: 3em; -fx-text-fill: white;" text="Get Water" />
+                                    <JFXTextField fx:id="waterprice" alignment="CENTER" labelFloat="true" onKeyReleased="#waterrel" prefHeight="32.0" prefWidth="250.0" promptText="Unit Price" style="-fx-font-weight: bold; -fx-background-radius: 3EM;" text="9.02" />
+                                    <JFXButton fx:id="crop" buttonType="RAISED" onAction="#cropaction" prefHeight="32.0" prefWidth="101.0" style="-fx-background-color: #007aff; -fx-font-weight: bold; -fx-background-radius: 3em; -fx-text-fill: white;" text="Calculate" />
+                                    <JFXTextField fx:id="priceofwater" alignment="CENTER" editable="false" labelFloat="true" prefHeight="32.0" prefWidth="476.0" promptText="Cost Of Water ..." style="-fx-font-weight: bold; -fx-background-radius: 3EM;" />
+                                 </children>
+                                 <padding>
+                                    <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                                 </padding>
+                              </VBox>
+                              <VBox alignment="CENTER" prefHeight="868.0" prefWidth="524.0" spacing="10.0">
+                                 <children>
+                                    <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
+                                       <children>
+                                          <Label prefHeight="20.0" prefWidth="38.0" text="=" />
+                                          <Label fx:id="sumofliters1" alignment="CENTER" prefHeight="35.0" prefWidth="305.0" style="-fx-background-color: white; -fx-font-weight: bold;" text="0" />
+                                          <Label prefHeight="20.0" prefWidth="68.0" style="-fx-font-weight: bold; -fx-font-size: 20px;" text="Lt." />
+                                       </children>
+                                       <padding>
+                                          <Insets bottom="10.0" left="30.0" right="10.0" top="10.0" />
+                                       </padding>
+                                    </HBox>
+                                    <HBox alignment="CENTER" prefHeight="79.0" prefWidth="484.0" spacing="20.0">
+                                       <children>
+                                          <Label prefHeight="20.0" prefWidth="39.0" text="=" />
+                                          <Label fx:id="sumofliters" alignment="CENTER" prefHeight="35.0" prefWidth="306.0" style="-fx-background-color: white; -fx-font-weight: bold;" text="0" />
+                                          <Label prefHeight="20.0" prefWidth="40.0" style="-fx-font-weight: bold; -fx-font-size: 20px;" text="M3" />
+                                       </children>
+                                       <padding>
+                                          <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                       </padding>
+                                    </HBox>
+                                 </children>
+                                 <padding>
+                                    <Insets bottom="20.0" left="20.0" right="20.0" top="60.0" />
+                                 </padding>
+                              </VBox>
+                           </children>
+                           <padding>
+                              <Insets bottom="20.0" />
+                           </padding>
+                        </HBox>
+                     </center>
+                     <bottom>
+                        <JFXButton fx:id="waterreport" buttonType="RAISED" onAction="#waterreportaction" prefHeight="32.0" prefWidth="164.0" style="-fx-background-color: #007aff; -fx-font-weight: bold; -fx-background-radius: 3em; -fx-text-fill: white;" text="Water Report" BorderPane.alignment="CENTER" />
+                     </bottom>
+                     <padding>
+                        <Insets bottom="20.0" />
+                     </padding>
+                  </BorderPane>
               </content>
             </Tab>
             <Tab text="Time Calculator">
               <content>
-                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
-                     <children>
-                        <Pane fx:id="timepane" disable="true" prefHeight="911.0" prefWidth="1340.0" style="-fx-font-weight: bold;">
+                  <BorderPane fx:id="timepane">
+                     <top>
+                        <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="20.0" BorderPane.alignment="CENTER">
                            <children>
-                              <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#f8ecc9" height="208.0" layoutX="1074.0" layoutY="368.0" stroke="BLACK" strokeType="INSIDE" width="344.0" />
-                              <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#f8ecc9" height="148.0" layoutX="14.0" layoutY="61.0" stroke="BLACK" strokeType="INSIDE" width="976.0" />
-                              <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#f8ecc9" height="208.0" layoutX="505.0" layoutY="368.0" stroke="BLACK" strokeType="INSIDE" width="344.0" />
-                              <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#f8ecc9" height="484.0" layoutX="8.0" layoutY="288.0" stroke="BLACK" strokeType="INSIDE" width="286.0" />
-                              <JFXButton fx:id="gettime" buttonType="RAISED" layoutX="1162.0" layoutY="235.0" onAction="#gettimeaction" style="-fx-background-color: #12c9ff; -fx-background-radius: 3em; -fx-font-weight: bold;" text="Get Recipe Time" />
-                              <ListView fx:id="timelist" editable="true" layoutX="997.0" layoutY="8.0" prefHeight="898.0" prefWidth="63.0" />
-                              <Label layoutX="1081.0" layoutY="462.0" text="=" />
-                              <Label fx:id="min" alignment="CENTER" layoutX="1103.0" layoutY="389.0" prefHeight="20.0" prefWidth="144.0" style="-fx-background-color: white; -fx-font-weight: bold;" text="0" />
-                              <Label fx:id="hour" alignment="CENTER" layoutX="1103.0" layoutY="536.0" prefHeight="20.0" prefWidth="144.0" style="-fx-background-color: white; -fx-font-weight: bold;" text="0" />
-                              <Label layoutX="1291.0" layoutY="386.0" style="-fx-font-size: 18; -fx-font-weight: bold;" text="M." />
-                              <Label layoutX="1293.0" layoutY="532.0" style="-fx-font-size: 18; -fx-font-weight: bold;" text="H." />
-                              <JFXButton fx:id="timereport" buttonType="RAISED" layoutX="81.0" layoutY="838.0" onAction="#timereportaction" prefHeight="32.0" prefWidth="136.0" style="-fx-background-color: #d4723d; -fx-background-radius: 3em; -fx-font-weight: bold;" text="Time Report" />
-                              <Label layoutX="24.0" layoutY="93.0" text="Stone Path" />
-                              <Label layoutX="115.0" layoutY="93.0" text="Recipe Time" />
-                              <Label layoutX="219.0" layoutY="93.0" text="Load/Remove Stone" />
-                              <Label layoutX="372.0" layoutY="93.0" text="Load/Remove Product" />
-                              <Label layoutX="540.0" layoutY="93.0" text="Temp Time" />
-                              <Label layoutX="646.0" layoutY="93.0" text="Extraction" />
-                              <Label layoutX="742.0" layoutY="93.0" text="Chemical Dosage" />
-                              <Label layoutX="886.0" layoutY="93.0" text="Fill/Emp Tank" />
-                              <Label fx:id="recipetime" alignment="CENTER" disable="true" layoutX="149.0" layoutY="152.0" style="-fx-background-color: white; -fx-font-weight: bold;" text="0" />
-                              <JFXTextField fx:id="stonepath" alignment="CENTER" disable="true" layoutX="25.0" layoutY="146.0" onKeyReleased="#stonepathaction" prefHeight="32.0" prefWidth="66.0" style="-fx-background-color: yellow; -fx-font-weight: bold;" />
-                              <Label layoutX="45.0" layoutY="299.0" text="Load Stone" />
-                              <Label layoutX="38.0" layoutY="412.0" text="Load Product" />
-                              <Label layoutX="28.0" layoutY="467.0" text="Remove Product" />
-                              <Label layoutX="43.0" layoutY="519.0" text="Temprature" />
-                              <Label layoutX="54.0" layoutY="577.0" text="Fill Tank" />
-                              <Label layoutX="35.0" layoutY="355.0" text="Remove Stone" />
-                              <Label layoutX="41.0" layoutY="630.0" text="Empty Tank" />
-                              <Label layoutX="24.0" layoutY="682.0" text="Chemical Dosage" />
-                              <Label layoutX="30.0" layoutY="733.0" text="Cleaning Stone" />
-                              <Label fx:id="loadstone" alignment="CENTER" disable="true" layoutX="228.0" layoutY="299.0" style="-fx-background-color: white;" text="0" />
-                              <Label layoutX="622.0" layoutY="385.0" style="-fx-font-weight: bold;" text="All Recipe Time" />
-                              <Label fx:id="allrecipetime" alignment="CENTER" disable="true" layoutX="603.0" layoutY="439.0" prefHeight="20.0" prefWidth="133.0" style="-fx-background-color: white; -fx-background-radius: 3em; -fx-font-weight: bold;" text="0">
-                                 <effect>
-                                    <DropShadow />
-                                 </effect>
-                              </Label>
-                              <Label layoutX="775.0" layoutY="441.0" style="-fx-font-weight: bold;" text="Minutes." />
-                              <Label fx:id="removestone" alignment="CENTER" disable="true" layoutX="228.0" layoutY="355.0" style="-fx-background-color: white;" text="0" />
-                              <Label fx:id="cleaningstone" alignment="CENTER" disable="true" layoutX="215.0" layoutY="743.0" style="-fx-background-color: white;" text="0" />
-                              <JFXTextField fx:id="loadproduct" alignment="CENTER" layoutX="186.0" layoutY="406.0" onKeyReleased="#lodokey" prefHeight="32.0" prefWidth="84.0" text="2.45" />
-                              <JFXTextField fx:id="removeproduct" alignment="CENTER" layoutX="186.0" layoutY="461.0" onKeyReleased="#removokey" prefHeight="32.0" prefWidth="84.0" text="0.5" />
-                              <JFXTextField fx:id="temprature" alignment="CENTER" layoutX="186.0" layoutY="513.0" prefHeight="32.0" prefWidth="84.0" text="1.5" />
-                              <JFXTextField fx:id="filltank" alignment="CENTER" layoutX="186.0" layoutY="571.0" prefHeight="32.0" prefWidth="84.0" text="1.5" />
-                              <JFXTextField fx:id="emptytank" alignment="CENTER" layoutX="186.0" layoutY="624.0" prefHeight="32.0" prefWidth="84.0" text="3.55" />
-                              <JFXTextField fx:id="chemicaldosagefield" alignment="CENTER" layoutX="186.0" layoutY="676.0" prefHeight="32.0" prefWidth="84.0" text="6.3" />
-                              <Label fx:id="loadremovestone" alignment="CENTER" disable="true" layoutX="266.0" layoutY="152.0" style="-fx-background-color: white;" text="0" />
-                              <Label fx:id="loadremoveproduct" alignment="CENTER" disable="true" layoutX="433.0" layoutY="152.0" style="-fx-background-color: white;" text="2.95" />
-                              <Label fx:id="temptime" alignment="CENTER" disable="true" layoutX="570.0" layoutY="152.0" style="-fx-background-color: white;" text="0" />
-                              <Label fx:id="extraction" alignment="CENTER" disable="true" layoutX="672.0" layoutY="152.0" style="-fx-background-color: white;" text="0" />
-                              <Label fx:id="chemicaldosage" alignment="CENTER" disable="true" layoutX="787.0" layoutY="152.0" style="-fx-background-color: white;" text="0" />
-                              <Label fx:id="fillemptank" alignment="CENTER" disable="true" layoutX="924.0" layoutY="152.0" style="-fx-background-color: white;" text="0" />
-                              <JFXButton fx:id="update" buttonType="RAISED" disable="true" layoutX="634.0" layoutY="225.0" onAction="#updateaction" style="-fx-background-color: #12c9ff; -fx-background-radius: 3em; -fx-font-weight: bold;" text="Update" />
-                              <Label layoutX="39.0" layoutY="231.0" style="-fx-font-weight: bold;" text="Get Number Of 40 of more from Temprature" />
-                              <JFXTextField fx:id="numoftemp" alignment="CENTER" disable="true" layoutX="444.0" layoutY="225.0" onKeyReleased="#stonepathaction" prefHeight="32.0" prefWidth="58.0" style="-fx-font-weight: bold;" text="0" />
-                              <JFXButton fx:id="getalltime" buttonType="RAISED" disable="true" layoutX="619.0" layoutY="319.0" onAction="#getalltimeaction" style="-fx-background-color: #12c9ff; -fx-background-radius: 3em; -fx-font-weight: bold;" text="Get All Time" />
-                              <ListView fx:id="tempover" disable="true" layoutX="378.0" layoutY="306.0" prefHeight="465.0" prefWidth="55.0" style="-fx-font-weight: bold;" />
-                              <Label layoutX="313.0" layoutY="273.0" style="-fx-font-weight: bold;" text="Temprature equals 40 or Over" />
-                              <JFXButton fx:id="gettempp" buttonType="RAISED" disable="true" layoutX="344.0" layoutY="225.0" onAction="#gettemppaction" style="-fx-background-color: #12c9ff; -fx-background-radius: 3em; -fx-font-weight: bold;" text="Get Temp" />
-                              <ListView fx:id="watro" disable="true" layoutX="475.0" layoutY="313.0" prefHeight="465.0" prefWidth="55.0" style="-fx-font-weight: bold;" visible="false" />
-                              <Label fx:id="allrecipetime1" alignment="CENTER" layoutX="603.0" layoutY="519.0" prefHeight="20.0" prefWidth="133.0" style="-fx-background-color: white; -fx-background-radius: 3em; -fx-font-weight: bold;" text="0">
-                                 <effect>
-                                    <DropShadow />
-                                 </effect>
-                              </Label>
-                              <Label layoutX="775.0" layoutY="519.0" style="-fx-font-weight: bold;" text="Hours" />
-                              <JFXTextArea fx:id="rora" layoutX="390.0" layoutY="702.0" prefHeight="28.0" prefWidth="52.0" visible="false" />
+                              <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0">
+                                 <children>
+                                    <Label text="Stone Path" />
+                                    <JFXTextField fx:id="stonepath" alignment="CENTER" disable="true" onKeyReleased="#stonepathaction" prefHeight="32.0" prefWidth="66.0" style="-fx-background-color: yellow; -fx-font-weight: bold; -fx-background-color: #8eecf5;" />
+                                 </children>
+                              </VBox>
+                              <VBox alignment="CENTER" layoutX="10.0" layoutY="10.0" prefHeight="200.0" prefWidth="100.0" spacing="10.0">
+                                 <children>
+                                    <Label text="Recipe Time" />
+                                    <Label fx:id="recipetime" alignment="CENTER" disable="true" style="-fx-background-color: white; -fx-font-weight: bold;" text="0" />
+                                 </children>
+                              </VBox>
+                              <VBox alignment="CENTER" layoutX="130.0" layoutY="10.0" prefHeight="200.0" prefWidth="100.0" spacing="10.0">
+                                 <children>
+                                    <Label text="Load/Remove Stone" />
+                                    <Label fx:id="loadremovestone" alignment="CENTER" disable="true" style="-fx-background-color: white;" text="0" />
+                                 </children>
+                              </VBox>
+                              <VBox alignment="CENTER" layoutX="250.0" layoutY="10.0" prefHeight="200.0" prefWidth="100.0" spacing="10.0">
+                                 <children>
+                                    <Label text="Load/Remove Product" />
+                                    <Label fx:id="loadremoveproduct" alignment="CENTER" disable="true" style="-fx-background-color: white;" text="2.95" />
+                                 </children>
+                              </VBox>
+                              <VBox alignment="CENTER" layoutX="370.0" layoutY="10.0" prefHeight="200.0" prefWidth="100.0" spacing="10.0">
+                                 <children>
+                                    <Label text="Temp Time" />
+                                    <Label fx:id="temptime" alignment="CENTER" disable="true" style="-fx-background-color: white;" text="0" />
+                                 </children>
+                              </VBox>
+                              <VBox alignment="CENTER" layoutX="490.0" layoutY="10.0" prefHeight="200.0" prefWidth="100.0" spacing="10.0">
+                                 <children>
+                                    <Label text="Extraction" />
+                                    <Label fx:id="extraction" alignment="CENTER" disable="true" style="-fx-background-color: white;" text="0" />
+                                 </children>
+                              </VBox>
+                              <VBox alignment="CENTER" layoutX="610.0" layoutY="10.0" prefHeight="200.0" prefWidth="100.0" spacing="10.0">
+                                 <children>
+                                    <Label text="Chemical Dosage" />
+                                    <Label fx:id="chemicaldosage" alignment="CENTER" disable="true" style="-fx-background-color: white;" text="0" />
+                                 </children>
+                              </VBox>
+                              <VBox alignment="CENTER" layoutX="730.0" layoutY="10.0" prefHeight="200.0" prefWidth="100.0" spacing="10.0">
+                                 <children>
+                                    <Label text="Fill/Emp Tank" />
+                                    <Label fx:id="fillemptank" alignment="CENTER" disable="true" style="-fx-background-color: white;" text="0" />
+                                 </children>
+                              </VBox>
                            </children>
-                        </Pane>
-                     </children>
-                  </AnchorPane>
+                           <padding>
+                              <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                           </padding>
+                        </HBox>
+                     </top>
+                     <left>
+                        <HBox prefHeight="800.0" prefWidth="1502.0" spacing="10.0" BorderPane.alignment="CENTER">
+                           <children>
+                              <VBox prefHeight="800.0" prefWidth="404.0" spacing="15.0">
+                                 <children>
+                                    <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
+                                       <children>
+                                          <Label text="Load Stone" />
+                                          <Label fx:id="loadstone" alignment="CENTER" disable="true" style="-fx-background-color: white;" text="0" />
+                                       </children>
+                                    </HBox>
+                                    <HBox alignment="CENTER" layoutX="20.0" layoutY="10.0" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
+                                       <children>
+                                          <Label text="Remove Stone" />
+                                          <Label fx:id="removestone" alignment="CENTER" disable="true" style="-fx-background-color: white;" text="0" />
+                                       </children>
+                                    </HBox>
+                                    <HBox alignment="CENTER" layoutX="20.0" layoutY="125.0" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
+                                       <children>
+                                          <Label text="Load Product" />
+                                          <JFXTextField fx:id="loadproduct" alignment="CENTER" onKeyReleased="#lodokey" prefHeight="32.0" prefWidth="84.0" text="2.45" />
+                                       </children>
+                                    </HBox>
+                                    <HBox alignment="CENTER" layoutX="20.0" layoutY="240.0" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
+                                       <children>
+                                          <Label text="Remove Product" />
+                                          <JFXTextField fx:id="removeproduct" alignment="CENTER" onKeyReleased="#removokey" prefHeight="32.0" prefWidth="84.0" text="0.5" />
+                                       </children>
+                                    </HBox>
+                                    <HBox alignment="CENTER" layoutX="20.0" layoutY="355.0" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
+                                       <children>
+                                          <Label text="Temprature" />
+                                          <JFXTextField fx:id="temprature" alignment="CENTER" prefHeight="32.0" prefWidth="84.0" text="1.5" />
+                                       </children>
+                                    </HBox>
+                                    <HBox alignment="CENTER" layoutX="20.0" layoutY="470.0" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
+                                       <children>
+                                          <Label text="Fill Tank" />
+                                          <JFXTextField fx:id="filltank" alignment="CENTER" prefHeight="32.0" prefWidth="84.0" text="1.5" />
+                                       </children>
+                                    </HBox>
+                                    <HBox alignment="CENTER" layoutX="20.0" layoutY="585.0" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
+                                       <children>
+                                          <Label text="Empty Tank" />
+                                          <JFXTextField fx:id="emptytank" alignment="CENTER" prefHeight="32.0" prefWidth="84.0" text="3.55" />
+                                       </children>
+                                    </HBox>
+                                    <HBox alignment="CENTER" layoutX="20.0" layoutY="700.0" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
+                                       <children>
+                                          <Label text="Chemical Dosage" />
+                                          <JFXTextField fx:id="chemicaldosagefield" alignment="CENTER" prefHeight="32.0" prefWidth="84.0" text="6.3" />
+                                       </children>
+                                    </HBox>
+                                    <HBox alignment="CENTER" layoutX="20.0" layoutY="724.0" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
+                                       <children>
+                                          <Label text="Cleaning Stone" />
+                                          <Label fx:id="cleaningstone" alignment="CENTER" disable="true" style="-fx-background-color: white;" text="0" />
+                                       </children>
+                                    </HBox>
+                                 </children>
+                                 <padding>
+                                    <Insets left="10.0" />
+                                 </padding>
+                              </VBox>
+                              <VBox alignment="CENTER" prefHeight="770.0" prefWidth="437.0" spacing="20.0">
+                                 <children>
+                                    <Label style="-fx-font-weight: bold;" text="Get Number Of 40 of more from Temprature" />
+                                    <JFXButton fx:id="gettempp" buttonType="RAISED" disable="true" onAction="#gettemppaction" style="-fx-background-color: #12c9ff; -fx-background-radius: 3em; -fx-font-weight: bold;" text="Get Temp" />
+                                    <JFXTextField fx:id="numoftemp" alignment="CENTER" disable="true" onKeyReleased="#stonepathaction" prefHeight="32.0" prefWidth="58.0" style="-fx-font-weight: bold;" text="0" />
+                                    <Label style="-fx-font-weight: bold;" text="Temprature equals 40 or Over" />
+                                    <ListView fx:id="tempover" disable="true" prefHeight="465.0" prefWidth="238.0" style="-fx-font-weight: bold;" />
+                                 </children>
+                              </VBox>
+                              <VBox alignment="CENTER" prefHeight="750.0" prefWidth="382.0" spacing="15.0">
+                                 <children>
+                                    <JFXButton fx:id="update" buttonType="RAISED" disable="true" onAction="#updateaction" style="-fx-background-color: #12c9ff; -fx-background-radius: 3em; -fx-font-weight: bold;" text="Update" />
+                                    <JFXButton fx:id="gettime" buttonType="RAISED" onAction="#gettimeaction" style="-fx-background-color: #12c9ff; -fx-background-radius: 3em; -fx-font-weight: bold;" text="Get Recipe Time" />
+                                    <Label fx:id="min" alignment="CENTER" prefHeight="20.0" prefWidth="144.0" style="-fx-background-color: white; -fx-font-weight: bold;" text="0" />
+                                    <Label fx:id="hour" alignment="CENTER" prefHeight="20.0" prefWidth="144.0" style="-fx-background-color: white; -fx-font-weight: bold;" text="0" />
+                                    <Separator prefWidth="200.0" />
+                                    <JFXButton fx:id="getalltime" buttonType="RAISED" disable="true" onAction="#getalltimeaction" style="-fx-background-color: #12c9ff; -fx-background-radius: 3em; -fx-font-weight: bold;" text="Get All Time" />
+                                    <Label style="-fx-font-weight: bold;" text="All Recipe Time" />
+                                    <Label fx:id="allrecipetime" alignment="CENTER" disable="true" prefHeight="20.0" prefWidth="133.0" style="-fx-background-color: white; -fx-background-radius: 3em; -fx-font-weight: bold;" text="0">
+                                       <effect>
+                                          <DropShadow />
+                                       </effect>
+                                    </Label>
+                                    <Label fx:id="allrecipetime1" alignment="CENTER" prefHeight="20.0" prefWidth="133.0" style="-fx-background-color: white; -fx-background-radius: 3em; -fx-font-weight: bold;" text="0">
+                                       <effect>
+                                          <DropShadow />
+                                       </effect>
+                                    </Label>
+                                    <ListView fx:id="timelist" editable="true" prefHeight="898.0" prefWidth="63.0" />
+                                    <JFXButton fx:id="timereport" buttonType="RAISED" onAction="#timereportaction" prefHeight="32.0" prefWidth="136.0" style="-fx-background-color: #deaaff; -fx-background-radius: 3em; -fx-font-weight: bold;" text="Time Report" />
+                                 </children>
+                              </VBox>
+                              <HBox prefHeight="770.0" prefWidth="125.0">
+                                 <children>
+                                    <ListView fx:id="watro" disable="true" prefHeight="465.0" prefWidth="55.0" style="-fx-font-weight: bold;" visible="false" />
+                                    <JFXTextArea fx:id="rora" prefHeight="28.0" prefWidth="52.0" visible="false" />
+                                 </children>
+                              </HBox>
+                           </children>
+                           <padding>
+                              <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                           </padding>
+                        </HBox>
+                     </left>
+                  </BorderPane>
               </content>
             </Tab>
             <Tab text="Chemicals Calculator">
               <content>
-                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="679.0">
-                     <children>
-                        <Pane fx:id="chemicalspane" disable="true" layoutX="-1.0" prefHeight="911.0" prefWidth="1340.0">
+                  <BorderPane fx:id="chemicalspane">
+                     <center>
+                        <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="15.0" BorderPane.alignment="CENTER">
                            <children>
-                              <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#f8ecc9" height="493.0" layoutX="893.0" layoutY="402.0" stroke="BLACK" strokeType="INSIDE" width="300.0" />
-                              <ListView fx:id="amounts" editable="true" layoutX="94.0" layoutY="7.0" onMouseClicked="#amountclicked" prefHeight="896.0" prefWidth="89.0" />
-                              <ListView fx:id="units" editable="true" layoutX="818.0" layoutY="7.0" prefHeight="896.0" prefWidth="52.0" />
-                              <JFXButton fx:id="getche" buttonType="RAISED" layoutX="14.0" layoutY="422.0" onAction="#getcheaction" prefHeight="36.0" prefWidth="65.0" style="-fx-background-color: #12c9ff; -fx-background-radius: 3em; -fx-font-weight: bold;" text="AMT" />
-                              <JFXButton fx:id="getche1" buttonType="RAISED" layoutX="739.0" layoutY="423.0" onAction="#getche1action" prefHeight="36.0" prefWidth="65.0" style="-fx-background-color: #12c9ff; -fx-background-radius: 3em; -fx-font-weight: bold;" text="Unit" />
-                              <JFXButton fx:id="chename" buttonType="RAISED" layoutX="374.0" layoutY="422.0" onAction="#chenameaction" prefHeight="37.0" prefWidth="91.0" style="-fx-background-color: #12c9ff; -fx-background-radius: 3em; -fx-font-weight: bold;" text="Che_Name" />
-                              <ListView fx:id="chelist" editable="true" layoutX="474.0" layoutY="6.0" prefHeight="899.0" prefWidth="250.0" />
-                              <ListView fx:id="pricelist" editable="true" layoutX="311.0" layoutY="9.0" onKeyReleased="#spacebaraction" onMouseClicked="#pricesclicked" prefHeight="895.0" prefWidth="56.0" />
-                              <Label layoutX="264.0" layoutY="430.0" style="-fx-font-weight: bold;" text="Prices" />
-                              <JFXButton fx:id="dilutionn" buttonType="RAISED" layoutX="958.0" layoutY="318.0" onAction="#dilutionnaction" prefHeight="37.0" prefWidth="165.0" style="-fx-background-color: #12c9ff; -fx-background-radius: 3em; -fx-font-weight: bold;" text="Get Dilution Values" />
-                              <JFXTextArea fx:id="dilutionlist" editable="false" layoutX="881.0" layoutY="12.0" prefHeight="255.0" prefWidth="330.0" style="-fx-background-color: yellow; -fx-font-weight: bold;" />
-                              <ListView fx:id="totallist" editable="true" layoutX="1220.0" layoutY="41.0" onKeyReleased="#relaction" onMouseClicked="#mouseaction" prefHeight="822.0" prefWidth="106.0" />
-                              <Label layoutX="1258.0" layoutY="14.0" text="Total" />
-                              <Label fx:id="amountlabel" layoutX="926.0" layoutY="431.0" text="0" visible="false" />
-                              <JFXTextField fx:id="dilutionfield" alignment="CENTER" layoutX="999.0" layoutY="424.0" prefHeight="32.0" prefWidth="41.0" text="1" visible="false" />
-                              <Label fx:id="pricelabel" layoutX="1077.0" layoutY="430.0" text="0" visible="false" />
-                              <JFXButton fx:id="calcbtn" buttonType="RAISED" layoutX="994.0" layoutY="478.0" onAction="#calcbtnaction" style="-fx-background-color: yellow; -fx-background-radius: 3em; -fx-font-weight: bold;" text="Calculate 1" />
-                              <Label fx:id="totallabell" alignment="CENTER" layoutX="1182.0" layoutY="877.0" prefHeight="20.0" prefWidth="150.0" style="-fx-font-weight: bold;" text="0" />
-                              <JFXTextField fx:id="pcs" alignment="CENTER" labelFloat="true" layoutX="961.0" layoutY="592.0" prefHeight="32.0" prefWidth="171.0" promptText="Number Of Garments" style="-fx-background-color: yellow; -fx-font-weight: bold;" text="120" />
-                              <JFXButton fx:id="getgarment" buttonType="RAISED" layoutX="982.0" layoutY="650.0" onAction="#getgarmentaction" prefHeight="32.0" prefWidth="125.0" style="-fx-background-color: yellow; -fx-background-radius: 3em; -fx-font-weight: bold;" text="One Garment" />
-                              <Label fx:id="onegarment" alignment="CENTER" layoutX="987.0" layoutY="713.0" prefHeight="20.0" prefWidth="118.0" style="-fx-font-weight: bold;" text="0" />
-                              <JFXButton fx:id="chereport" buttonType="RAISED" layoutX="975.0" layoutY="845.0" onAction="#chereportaction" prefHeight="37.0" prefWidth="149.0" style="-fx-background-color: #d4723d; -fx-background-radius: 3em; -fx-font-weight: bold;" text="Chemicals Report" />
-                              <JFXButton fx:id="deleteelement" buttonType="RAISED" layoutX="946.0" layoutY="753.0" onAction="#deleteelementaction" prefHeight="32.0" prefWidth="200.0" style="-fx-background-color: red; -fx-background-radius: 3em; -fx-font-weight: bold;" text="Delete Element From Total" />
-                              <ListView fx:id="dily" editable="true" layoutX="204.0" layoutY="7.0" onMouseClicked="#dilyaction" prefHeight="896.0" prefWidth="52.0" style="-fx-background-color: yellow;" />
-                              <Hyperlink layoutX="989.0" layoutY="806.0" onAction="#cleartotalaction" style="-fx-font-weight: bold;" text="Clear Total Value" />
-                              <JFXButton fx:id="calcbtn1" buttonType="RAISED" layoutX="994.0" layoutY="537.0" onAction="#calcbtn1action" style="-fx-background-color: yellow; -fx-background-radius: 3em; -fx-font-weight: bold;" text="Calculate 2" />
-                              <JFXTextArea fx:id="aero" layoutX="1013.0" layoutY="394.0" prefHeight="42.0" prefWidth="56.0" visible="false" />
+                              <VBox alignment="TOP_CENTER" prefHeight="880.0" prefWidth="137.0" spacing="20.0">
+                                 <padding>
+                                    <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                 </padding>
+                                 <children>
+                                    <Label style="-fx-font-weight: bold;" text="Amounts" />
+                                    <JFXButton fx:id="getche" buttonType="RAISED" onAction="#getcheaction" prefHeight="32.0" prefWidth="87.0" style="-fx-background-color: #007aff; -fx-background-radius: 3em; -fx-font-weight: bold; -fx-text-fill: white;" text="Amounts" />
+                                    <ListView fx:id="amounts" editable="true" onMouseClicked="#amountclicked" prefHeight="896.0" prefWidth="89.0" />
+                                 </children>
+                              </VBox>
+                              <VBox alignment="TOP_CENTER" layoutX="20.0" layoutY="20.0" prefHeight="880.0" prefWidth="121.0" spacing="20.0">
+                                 <padding>
+                                    <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                 </padding>
+                                 <children>
+                                    <Label style="-fx-font-weight: bold;" text="Units" />
+                                    <JFXButton fx:id="getche1" buttonType="RAISED" onAction="#getche1action" prefHeight="36.0" prefWidth="65.0" style="-fx-background-color: #007aff; -fx-background-radius: 3em; -fx-font-weight: bold; -fx-text-fill: white;" text="Unit" />
+                                    <ListView fx:id="units" editable="true" prefHeight="896.0" prefWidth="52.0" />
+                                 </children>
+                              </VBox>
+                              <VBox alignment="TOP_CENTER" layoutX="118.0" layoutY="20.0" prefHeight="880.0" prefWidth="430.0" spacing="20.0">
+                                 <padding>
+                                    <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                 </padding>
+                                 <children>
+                                    <Label style="-fx-font-weight: bold;" text="Chemicals Names" />
+                                    <JFXButton fx:id="chename" buttonType="RAISED" onAction="#chenameaction" prefHeight="32.0" prefWidth="146.0" style="-fx-background-color: #007aff; -fx-background-radius: 3em; -fx-font-weight: bold; -fx-text-fill: white;" text="Chemicals Names" />
+                                    <ListView fx:id="chelist" editable="true" prefHeight="899.0" prefWidth="250.0" />
+                                 </children>
+                              </VBox>
+                              <VBox alignment="TOP_CENTER" layoutX="158.0" layoutY="20.0" prefHeight="880.0" prefWidth="168.0" spacing="20.0">
+                                 <padding>
+                                    <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                 </padding>
+                                 <children>
+                                    <Label style="-fx-font-weight: bold;" text="Prices" />
+                                    <JFXButton buttonType="RAISED" prefHeight="32.0" prefWidth="146.0" style="-fx-background-color: #007aff; -fx-background-radius: 3em; -fx-font-weight: bold; -fx-text-fill: white;" text="Chemicals Names" visible="false" />
+                                    <ListView fx:id="pricelist" editable="true" onKeyReleased="#spacebaraction" onMouseClicked="#pricesclicked" prefHeight="895.0" prefWidth="56.0" />
+                                 </children>
+                              </VBox>
+                              <VBox alignment="TOP_CENTER" layoutX="197.0" layoutY="20.0" prefHeight="880.0" prefWidth="153.0" spacing="20.0">
+                                 <padding>
+                                    <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                 </padding>
+                                 <children>
+                                    <Label style="-fx-font-weight: bold;" text="Dilution" />
+                                    <JFXButton buttonType="RAISED" prefHeight="32.0" prefWidth="146.0" style="-fx-background-color: #007aff; -fx-background-radius: 3em; -fx-font-weight: bold; -fx-text-fill: white;" text="Chemicals Names" visible="false" />
+                                    <ListView fx:id="dily" editable="true" onMouseClicked="#dilyaction" prefHeight="896.0" prefWidth="52.0" style="-fx-background-color: #8eecf5;" />
+                                 </children>
+                              </VBox>
+                              <VBox alignment="TOP_CENTER" layoutX="232.0" layoutY="20.0" prefHeight="880.0" prefWidth="269.0" spacing="20.0">
+                                 <padding>
+                                    <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                 </padding>
+                                 <children>
+                                    <JFXButton fx:id="dilutionn" buttonType="RAISED" onAction="#dilutionnaction" prefHeight="37.0" prefWidth="165.0" style="-fx-background-color: #007aff; -fx-background-radius: 3em; -fx-font-weight: bold; -fx-text-fill: white;" text="Get Dilution Values" />
+                                    <JFXTextArea fx:id="dilutionlist" editable="false" prefHeight="255.0" prefWidth="330.0" style="-fx-background-color: yellow; -fx-font-weight: bold;" />
+                                    <JFXButton fx:id="calcbtn" buttonType="RAISED" onAction="#calcbtnaction" style="-fx-background-color: #007aff; -fx-background-radius: 3em; -fx-font-weight: bold; -fx-text-fill: white;" text="Calculate 1" />
+                                    <JFXButton fx:id="calcbtn1" buttonType="RAISED" onAction="#calcbtn1action" style="-fx-background-color: #007aff; -fx-background-radius: 3em; -fx-font-weight: bold; -fx-text-fill: white;" text="Calculate 2" />
+                                    <JFXTextField fx:id="pcs" alignment="CENTER" labelFloat="true" prefHeight="32.0" prefWidth="171.0" promptText="Number Of Garments" style="-fx-background-color: #8eecf5; -fx-font-weight: bold; -fx-background-radius: 15; -jfx-focus-color: transparent; -jfx-unfocus-color: transparent;" text="120" />
+                                    <JFXButton fx:id="getgarment" buttonType="RAISED" onAction="#getgarmentaction" prefHeight="32.0" prefWidth="125.0" style="-fx-background-color: #007aff; -fx-background-radius: 3em; -fx-font-weight: bold; -fx-text-fill: white;" text="One Garment" />
+                                    <Label fx:id="onegarment" alignment="CENTER" prefHeight="20.0" prefWidth="118.0" style="-fx-font-weight: bold;" text="0" />
+                                    <Label fx:id="amountlabel" text="0" visible="false" />
+                                    <JFXTextField fx:id="dilutionfield" alignment="CENTER" prefHeight="32.0" prefWidth="41.0" text="1" visible="false" />
+                                    <Label fx:id="pricelabel" text="0" visible="false" />
+                                    <JFXTextArea fx:id="aero" prefHeight="42.0" prefWidth="56.0" visible="false" />
+                                    <JFXButton fx:id="chereport" buttonType="RAISED" onAction="#chereportaction" prefHeight="37.0" prefWidth="149.0" style="-fx-background-color: #ff8fab; -fx-background-radius: 3em; -fx-font-weight: bold; -fx-text-fill: black;" text="Chemicals Report" />
+                                 </children>
+                              </VBox>
+                              <VBox alignment="TOP_CENTER" layoutX="327.0" layoutY="20.0" prefHeight="880.0" prefWidth="258.0" spacing="20.0">
+                                 <padding>
+                                    <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                 </padding>
+                                 <children>
+                                    <Label text="Total" />
+                                    <ListView fx:id="totallist" editable="true" onKeyReleased="#relaction" onMouseClicked="#mouseaction" prefHeight="822.0" prefWidth="124.0" />
+                                    <Label fx:id="totallabell" alignment="CENTER" prefHeight="20.0" prefWidth="150.0" style="-fx-font-weight: bold;" text="0" />
+                                    <JFXButton fx:id="deleteelement" buttonType="RAISED" onAction="#deleteelementaction" prefHeight="32.0" prefWidth="200.0" style="-fx-background-color: red; -fx-background-radius: 3em; -fx-font-weight: bold; -fx-text-fill: white;" text="Delete Element From Total" />
+                                    <Hyperlink onAction="#cleartotalaction" style="-fx-font-weight: bold;" text="Clear Total Value" />
+                                 </children>
+                              </VBox>
                            </children>
-                        </Pane>
-                     </children>
-                  </AnchorPane>
+                           <padding>
+                              <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                           </padding>
+                        </HBox>
+                     </center>
+                  </BorderPane>
               </content>
             </Tab>
          </tabs>
       </JFXTabPane>
-   </children>
-</AnchorPane>
+   </center>
+</BorderPane>

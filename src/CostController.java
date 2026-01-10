@@ -69,6 +69,7 @@ import javafx.scene.control.cell.TextFieldListCell;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.web.WebView;
 import javafx.stage.FileChooser;
@@ -135,7 +136,7 @@ public class CostController implements Initializable {
     private JFXTextArea dilutionlist,aero,rora;
     
     @FXML
-    private Pane waterpane,timepane,chemicalspane;
+    private BorderPane waterpane,timepane,chemicalspane;
     
     @FXML
     private Label recipetime,loadremovestone,loadremoveproduct,temptime,extraction,chemicaldosage,fillemptank,allrecipetime,loadstone,removestone,cleaningstone,allrecipetime1;
@@ -925,8 +926,7 @@ PrintWriter pw = new PrintWriter(new OutputStreamWriter (instreamm,"UTF-8"));
     
       Notifications noti = Notifications.create();
       noti.title("Recipe Tips");
-      noti.text("Welcome, Don't forget to remove the header of the recipe\n"
-              + "اهلا بك لو سمحت متنساش تحذف مقدمة الرسيبي وتعدل قبل جلب البيانات لو واجهت اي مشكلة");
+      noti.text("Welcome, "+System.getProperty("user.name").replace("_"," ").replace("."," ").toUpperCase());
       noti.hideAfter(Duration.seconds(5));
       noti.position(Pos.CENTER);
       noti.showInformation();
@@ -2314,8 +2314,7 @@ else {
     
       Notifications noti = Notifications.create();
       noti.title("Recipe Tips");
-      noti.text("Welcome, Don't forget to remove the header of the recipe\n"
-              + "اهلا بك لو سمحت متنساش تحذف مقدمة الرسيبي وتعدل قبل جلب البيانات");
+      noti.text("Welcome, "+System.getProperty("user.name").replace("_"," ").replace("."," ").toUpperCase());
       noti.hideAfter(Duration.seconds(10));
       noti.position(Pos.CENTER);
     //  noti.showInformation();
@@ -4137,8 +4136,7 @@ PrintWriter pw = new PrintWriter(new OutputStreamWriter (instreamm,"UTF-8"));
     
       Notifications noti = Notifications.create();
       noti.title("Recipe Tips");
-      noti.text("Welcome, Don't forget to remove the header of the recipe\n"
-              + "اهلا بك لو سمحت متنساش تحذف مقدمة الرسيبي وتعدل قبل جلب البيانات لو واجهت اي مشكلة");
+      noti.text("Welcome, "+System.getProperty("user.name").replace("_"," ").replace("."," ").toUpperCase());
       noti.hideAfter(Duration.seconds(5));
       noti.position(Pos.CENTER);
       noti.showInformation();
